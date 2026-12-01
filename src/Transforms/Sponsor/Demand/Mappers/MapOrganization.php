@@ -7,6 +7,7 @@ namespace SchemaTransformer\Transforms\Sponsor\Demand\Mappers;
 use Municipio\Schema\Schema;
 use Municipio\Schema\SponsorDemand;
 use SchemaTransformer\Transforms\Sponsor\Demand\AbstractMapper;
+use SchemaTransformer\Transforms\Sponsor\MapContactMethods;
 use SchemaTransformer\Transforms\Sponsor\MapTerms;
 
 class MapOrganization extends AbstractMapper
@@ -30,6 +31,7 @@ class MapOrganization extends AbstractMapper
                     ->description($acf['organization_contact_role'] ?? null)
                     ->email($acf['organization_email'] ?? null)
                     ->telephone((string) ($acf['organization_phone'] ?? ''))
+                    ->setProperty(MapContactMethods::PROPERTY, MapContactMethods::fromValue($acf['contact_method'] ?? null))
             );
 
         $organization->keywords(MapTerms::fromRows($acf['activities'] ?? [], 'activity'));

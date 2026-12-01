@@ -12,6 +12,11 @@ class MapKeywords extends AbstractMapper
 {
     public function map(SponsorOffer $listing, array $data): SponsorOffer
     {
-        return $listing->keywords(MapTerms::fromRows($data['acf']['resources'] ?? [], 'resource'));
+        $keywords = array_merge(
+            MapTerms::fromRows($data['acf']['resources'] ?? [], 'resource') ?? [],
+            MapTerms::fromRows($data['acf']['activities'] ?? [], 'activity') ?? [],
+        );
+
+        return $listing->keywords($keywords ?: null);
     }
 }

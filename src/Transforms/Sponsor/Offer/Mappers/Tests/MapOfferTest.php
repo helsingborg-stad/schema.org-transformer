@@ -21,6 +21,20 @@ final class MapOfferTest extends TestCase
         self::assertSame('Exempelerbjudande', $result['name']);
         self::assertSame('2027-09-03T18:05:00+02:00', $result['sponsorshipDate']);
         self::assertNotEmpty($result['description']);
+        self::assertSame('Exempelvägen 1, 123 45 Exempelstad, Sverige', $result['supportLocation']);
+    }
+
+    /** Omits the support location when the location field is empty or false. */
+    public function testOmitsEmptyLocation(): void
+    {
+        foreach ([false, null, ['address' => '  ', 'lat' => 0, 'lng' => 0]] as $location) {
+            $data                    = TestHelper::fixture('offering.data.json');
+            $data['acf']['location'] = $location;
+
+            $result = (new MapOffer())->map(Schema::SponsorOffer(), $data)->toArray();
+
+            self::assertArrayNotHasKey('supportLocation', $result);
+        }
     }
 
     /** Maps identity and title even when ACF data is absent. */
