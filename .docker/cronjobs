@@ -3,6 +3,12 @@ SHELL=/bin/bash
 BASH_ENV=/etc/environment
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 
+# Schema Transformer: Varbi public Jobpostings: At every 2nd minute from 2 through 59.
+2-59/2 * * * * root php $SCRIPTS_HOME/JobPosting.varbi.public.php --target=typesense >> /proc/1/fd/1 2>> /proc/1/fd/2
+
+# Schema Transformer: Varbi private Jobpostings: At every 2nd minute from 2 through 59.
+2-59/2 * * * * root php $SCRIPTS_HOME/JobPosting.varbi.private.php --target=typesense >> /proc/1/fd/1 2>> /proc/1/fd/2
+
 # Schema Transformer: Helsingborg Reachmee: At every 2nd minute from 1 through 59.
 1-59/2 * * * * root php $SCRIPTS_HOME/JobPosting.public.php --target=typesense >> /proc/1/fd/1 2>> /proc/1/fd/2
 
