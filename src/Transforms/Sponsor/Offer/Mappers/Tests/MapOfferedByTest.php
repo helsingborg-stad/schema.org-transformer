@@ -20,7 +20,19 @@ final class MapOfferedByTest extends TestCase
         self::assertSame('Exempelföreningen', $result['offeredBy']['name']);
         self::assertSame('https://example.invalid', $result['offeredBy']['url']);
         self::assertSame('kontakt@example.invalid', $result['offeredBy']['contactPoint']['email']);
+        self::assertSame(['email'], $result['offeredBy']['contactPoint']['sponsor:preferredContactMethod']);
         self::assertArrayNotHasKey('keywords', $result['offeredBy']);
+    }
+
+    /** Omits the preferred contact method when none is selected. */
+    public function testOmitsEmptyContactMethod(): void
+    {
+        $data                          = TestHelper::fixture('offering.data.json');
+        $data['acf']['contact_method'] = [];
+
+        $result = (new MapOfferedBy())->map(Schema::SponsorOffer()->setProperty('@id', 'https://example.invalid/?p=42'), $data)->toArray();
+
+        self::assertArrayNotHasKey('sponsor:preferredContactMethod', $result['offeredBy']['contactPoint']);
     }
 
     /** Leaves the offer unchanged when ACF data is absent. */

@@ -38,4 +38,14 @@ final class TransformTest extends TestCase
         self::assertSame('https://example.invalid', $result['offeredBy']['url']);
         self::assertSame([], $result['keywords'] ?? []);
     }
+
+    public function testSerializesLocationActivitiesAndContactMethod(): void
+    {
+        $result = (new Transform())->transform([TestHelper::fixture('offering.data.json')])[0];
+
+        self::assertSame('Exempelvägen 1, 123 45 Exempelstad, Sverige', $result['sponsor:supportLocation']);
+        self::assertArrayNotHasKey('supportLocation', $result);
+        self::assertContains('cykling', array_column($result['keywords'], 'name'));
+        self::assertSame(['email'], $result['offeredBy']['contactPoint']['sponsor:preferredContactMethod']);
+    }
 }

@@ -21,6 +21,7 @@ final class MapOrganizationTest extends TestCase
         self::assertSame('https://example.invalid', $result['@reverse']['seeks']['url']);
         self::assertSame('bollsport', $result['@reverse']['seeks']['keywords'][0]['name']);
         self::assertSame('kontakt@example.invalid', $result['@reverse']['seeks']['contactPoint']['email']);
+        self::assertSame(['email', 'telephone'], $result['@reverse']['seeks']['contactPoint']['sponsor:preferredContactMethod']);
     }
 
     /** Leaves the demand unchanged when ACF data is absent. */
