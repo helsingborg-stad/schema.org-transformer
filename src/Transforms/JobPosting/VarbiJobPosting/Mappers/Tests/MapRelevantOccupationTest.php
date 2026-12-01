@@ -39,11 +39,13 @@ final class MapRelevantOccupationTest extends TestCase
                     }
                 ]
             }',
-            Schema::jobPosting()->mapRelevantOccupation('Slagruteingenjör')
+            Schema::jobPosting()->relevantOccupation([
+                Schema::occupation()->name('Slagruteingenjör')
+            ])
         );
     }
 
-    #[TestDox('jobPosting::relevantOccupation is null when the taxonomy is not included')]
+    #[TestDox('jobPosting::relevantOccupation is empty when the taxonomy is not included')]
     public function testMapsMissingIncludedTaxonomyToNull(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
@@ -61,7 +63,7 @@ final class MapRelevantOccupationTest extends TestCase
                 },
                 "included": []
             }',
-            Schema::jobPosting()->mapRelevantOccupation(null)
+            Schema::jobPosting()->relevantOccupation([])
         );
     }
 

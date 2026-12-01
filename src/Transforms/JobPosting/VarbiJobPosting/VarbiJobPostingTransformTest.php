@@ -124,7 +124,8 @@ final class VarbiJobPostingTransformTest extends TestCase
             ])
             ->identifier('varbi-987')
             ->image([])
-            ->mapRelevantOccupation('IT och data')
+            ->relevantOccupation([
+                Schema::occupation()->name('IT och data')])
             ->title('Systemutvecklare')
             ->url('https://example.com/jobs/987')
             ->validThrough('2026-10-30')
