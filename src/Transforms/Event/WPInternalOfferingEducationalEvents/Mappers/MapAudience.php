@@ -11,7 +11,7 @@ class MapAudience extends AbstractWPInternalOfferingEducationalEventMapper
 {
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
-        $note = $this->assumeNonEmptyString($data['acf']['audienceNote'] ?? null);
+        $note = $this->assumeString($data['acf']['audienceNote'] ?? null);
         return $educationEvent->audience(
             $note ? [Schema::educationalAudience()->audienceType($note)] : []
         );

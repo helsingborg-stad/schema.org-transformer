@@ -12,7 +12,7 @@ class MapDescription extends AbstractWPInternalOfferingEducationalEventMapper
     {
         return $educationEvent->description(
             array_values(array_filter([
-                $this->nonEmptyString($data['content']['rendered'] ?? null)
+                $this->assumeString($data['content']['rendered'] ?? null)
             ]))
         );
     }

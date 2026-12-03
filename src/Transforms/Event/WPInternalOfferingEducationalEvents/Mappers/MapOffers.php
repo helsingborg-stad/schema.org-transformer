@@ -21,13 +21,13 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
                             ? Schema::offer()
                                 ->priceSpecification(
                                     Schema::priceSpecification()
-                                        ->name($this->assumeNonEmptyString($price['priceLabel'] ?? null))
+                                        ->name($this->assumeString($price['priceLabel'] ?? null))
                                         ->price($price['price'])
                                         ->priceCurrency('SEK')
                                 )
-                                ->name($this->assumeNonEmptyString($price['priceLabel'] ?? null))
-                                ->description($this->assumeNonEmptyString($data['acf']['priceInfo'] ?? null))
-                                ->url($this->assumeNonEmptyString($data['acf']['registrationUrl'] ?? null))
+                                ->name($this->assumeString($price['priceLabel'] ?? null))
+                                ->description($this->assumeString($data['acf']['priceInfo'] ?? null))
+                                ->url($this->assumeString($data['acf']['registrationUrl'] ?? null))
                             : null,
                         $this->assumeArray($data['acf']['pricesList'] ?? [])
                     )

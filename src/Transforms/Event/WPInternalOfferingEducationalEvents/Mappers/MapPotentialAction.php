@@ -17,12 +17,12 @@ class MapPotentialAction extends AbstractWPInternalOfferingEducationalEventMappe
                     [
                     $this->tryCreateAction(
                         'JoinAction',
-                        $this->assumeNonEmptyString($data['acf']['onlineAttendenceUrl'] ?? null)
+                        $this->assumeString($data['acf']['onlineAttendenceUrl'] ?? null)
                     ),
                     $this->tryCreateAction(
                         'RegisterAction',
-                        $this->assumeNonEmptyString($data['acf']['registrationUrl'] ?? null),
-                        $this->assumeNonEmptyString($data['acf']['registrationInfo'] ?? null)
+                        $this->assumeString($data['acf']['registrationUrl'] ?? null),
+                        $this->assumeString($data['acf']['registrationInfo'] ?? null)
                     )
                     ]
                 )
