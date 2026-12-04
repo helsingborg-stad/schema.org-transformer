@@ -13,6 +13,7 @@ use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappe
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapStartDate;
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapEndDate;
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapIdentifier;
+use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapImage;
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapIsAccessibleForFree;
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapLocation;
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapName;
@@ -59,7 +60,7 @@ class WPInternalOfferingEducationalEventTransform extends TransformBase implemen
             new MapStartDate(),
             new MapEndDate(),
             // new MapOrganizer(),
-            // new MapImage(),
+            new MapImage(),
             // new MapEventStatus(),
             // new MapKeywords(),
             // new MapPhysicalAccessibilityFeatures(),
