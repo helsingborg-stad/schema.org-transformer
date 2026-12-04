@@ -12,40 +12,36 @@ use Municipio\Schema\Schema;
 
 class MapEventSchedule extends AbstractWPInternalOfferingEducationalEventMapper
 {
+    public static function discover(array $data, callable $cb): array
+    {
+        return array_merge(
+            array_map(
+                fn($occasionData) => $cb(
+                    self::tryParseDateTime($occasionData['date'] ?? '', $occasionData['startTime'] ?? '')?->format('Y-m-d H:i:s'),
+                    self::tryParseDateTime($occasionData['date'] ?? '', $occasionData['endTime'] ?? '')?->format('Y-m-d H:i:s'),
+                    $occasionData['description'] ?? ''
+                ),
+                $data['acf']['occasions'] ?? []
+            ),
+            array_map(
+                fn($deadlineData) => $cb(
+                    self::tryParseDate($deadlineData['date'] ?? '')?->format('Y-m-d'),
+                    null,
+                    $deadlineData['deadlineLabel'] ?? 'Sista ansökningsdag'
+                ),
+                $data['acf']['registrationDeadlines'] ?? []
+            ),
+        );
+    }
+
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         return $educationEvent->eventSchedule(
             self::fixupSchedules(
-                array_merge(
-                    self::mapSchedulesFromOccasions($data),
-                    self::mapSchedulesFromRegistrationDeadlines($data)
-                )
-            )
-        );
-    }
-
-    private static function mapSchedulesFromOccasions(array $data): array
-    {
-        return self::fixupSchedules(
-            array_map(
-                fn($occasionData) => Schema::schedule()
-                    ->startDate(self::tryParseDateTime($occasionData['date'] ?? '', $occasionData['startTime'] ?? '')?->format('Y-m-d H:i:s'))
-                    ->endDate(self::tryParseDateTime($occasionData['date'] ?? '', $occasionData['endTime'] ?? '')?->format('Y-m-d H:i:s'))
-                    ->description($occasionData['description'] ?? ''),
-                $data['acf']['occasions'] ?? []
-            )
-        );
-    }
-
-    private static function mapSchedulesFromRegistrationDeadlines(array $data): array
-    {
-        return self::fixupSchedules(
-            array_map(
-                fn($occasionData) => Schema::schedule()
-                    ->startDate(self::tryParseDate($occasionData['date'] ?? '')?->format('Y-m-d'))
-                    ->endDate(null)
-                    ->description($occasionData['deadlineLabel'] ?? 'Sista ansökningsdag'),
-                $data['acf']['registrationDeadlines'] ?? []
+                self::discover($data, fn($startDate, $endDate, $description) => Schema::schedule()
+                    ->startDate($startDate)
+                    ->endDate($endDate)
+                    ->description($description))
             )
         );
     }
