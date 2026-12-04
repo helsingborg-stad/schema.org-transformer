@@ -54,7 +54,7 @@ class WPInternalOfferingEducationalEventTransform extends TransformBase implemen
             new MapAudience(),
             new MapPotentialAction(),
             new MapXCreatedBy(),
-            // new MapStartDate(),
+            new MapStartDate(),
             // new MapEndDate(),
             // new MapOrganizer(),
             // new MapImage(),
