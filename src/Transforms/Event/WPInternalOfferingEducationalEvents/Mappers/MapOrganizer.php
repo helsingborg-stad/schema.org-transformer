@@ -30,13 +30,13 @@ class MapOrganizer extends AbstractWPInternalOfferingEducationalEventMapper
         if (!$organizationTaxonomy) {
             return null;
         }
-        $name = $this->assumeString($organizationTaxonomy['name'] ?? null);
+        $name = self::assumeString($organizationTaxonomy['name'] ?? null);
         if (!$name) {
             return null;
         }
 
         return Schema::organization()
             ->name($name)
-            ->url($this->assumeString($organizationTaxonomy['link'] ?? null));
+            ->url(self::assumeString($organizationTaxonomy['link'] ?? null));
     }
 }

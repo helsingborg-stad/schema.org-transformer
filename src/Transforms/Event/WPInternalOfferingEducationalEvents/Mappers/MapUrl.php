@@ -11,8 +11,8 @@ class MapUrl extends AbstractWPInternalOfferingEducationalEventMapper
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         return $educationEvent->url(
-            $this->assumeString($data['acf']['url'] ?? null)
-            ?? $this->assumeString($data['link'] ?? null)
+            self::assumeString($data['acf']['url'] ?? null)
+            ?? self::assumeString($data['link'] ?? null)
         );
     }
 }

@@ -11,8 +11,8 @@ class MapLocation extends AbstractWPInternalOfferingEducationalEventMapper
 {
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
-        $name    = $this->assumeString($data['acf']['locationName'] ?? null);
-        $address = $this->assumeString($data['acf']['locationAddress']['address'] ?? null);
+        $name    = self::assumeString($data['acf']['locationName'] ?? null);
+        $address = self::assumeString($data['acf']['locationAddress']['address'] ?? null);
 
         return $educationEvent->location(
             $name || $address

@@ -11,7 +11,7 @@ class MapName extends AbstractWPInternalOfferingEducationalEventMapper
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         return $educationEvent->name(
-            $this->assumeString($data['title']['rendered'] ?? null)
+            self::assumeString($data['title']['rendered'] ?? null)
         );
     }
 }

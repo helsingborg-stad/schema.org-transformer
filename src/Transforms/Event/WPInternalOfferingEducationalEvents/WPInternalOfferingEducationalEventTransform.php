@@ -23,6 +23,7 @@ use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappe
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapXCreatedBy;
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapOrganizer;
 use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapEventStatus;
+use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers\MapKeywords;
 use SchemaTransformer\Transforms\TransformBase;
 
 class WPInternalOfferingEducationalEventTransform extends TransformBase implements AbstractDataTransform
@@ -64,7 +65,7 @@ class WPInternalOfferingEducationalEventTransform extends TransformBase implemen
             new MapImage(),
             new MapOrganizer(),
             new MapEventStatus(),
-            // new MapKeywords(),
+            new MapKeywords(),
             // new MapPhysicalAccessibilityFeatures(),
             ];
 

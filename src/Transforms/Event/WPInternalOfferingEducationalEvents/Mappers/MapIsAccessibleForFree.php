@@ -11,7 +11,7 @@ class MapIsAccessibleForFree extends AbstractWPInternalOfferingEducationalEventM
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         return $educationEvent->isAccessibleForFree(
-            $this->assumeBool($data['acf']['isFree'] ?? false)
+            self::assumeBool($data['acf']['isFree'] ?? false)
         );
     }
 }

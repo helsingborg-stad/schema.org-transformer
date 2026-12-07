@@ -25,15 +25,15 @@ abstract class AbstractWPInternalOfferingEducationalEventMapper implements WPInt
         return $this->transform->formatId($value);
     }
 
-    protected function assumeBool(mixed $value): bool|null
+    protected static function assumeBool(mixed $value): bool|null
     {
         return is_bool($value) ? $value : null;
     }
-    protected function assumeString(?string $value): string|null
+    protected static function assumeString(?string $value): string|null
     {
         return is_string($value) && $value !== '' ? $value : null;
     }
-    protected function assumeArray(mixed $value): array
+    protected static function assumeArray(mixed $value): array
     {
         return is_array($value) ? $value : [];
     }
