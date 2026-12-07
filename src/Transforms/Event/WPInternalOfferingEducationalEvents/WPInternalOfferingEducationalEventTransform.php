@@ -66,7 +66,7 @@ class WPInternalOfferingEducationalEventTransform extends TransformBase implemen
             new MapOrganizer(),
             new MapEventStatus(),
             new MapKeywords(),
-            // new MapPhysicalAccessibilityFeatures(),
+            new MapPhysicalAccessibilityFeatures(),
             ];
 
             return array_map(
