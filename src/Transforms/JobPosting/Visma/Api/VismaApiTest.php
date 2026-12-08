@@ -43,6 +43,41 @@ final class VismaApiTest extends TestCase
         $this->assertCount(1, $api->getAllAssignmentsWithItems());
     }
 
+    #[TestDox('skips internal assignments without loading their detail item')]
+    public function testSkipsInternalAssignments(): void
+    {
+        // B and C have no detail feed: fetching one would log a warning.
+        $logger = $this->createMock(LoggerInterface::class);
+        $logger->expects($this->never())->method('warning');
+
+        $api = $this->api([
+            self::LIST_URL     => '<Assignments>'
+                . '<Assignment><Guid>A</Guid><IsInternal>0</IsInternal></Assignment>'
+                . '<Assignment><Guid>B</Guid><IsInternal>1</IsInternal></Assignment>'
+                . '<Assignment><Guid>C</Guid><IsInternal>true</IsInternal></Assignment>'
+                . '<Assignment><Guid>D</Guid></Assignment>'
+                . '</Assignments>',
+            'guidAssignment=A' => '<Assignments><Assignment><Guid>A</Guid></Assignment></Assignments>',
+            'guidAssignment=D' => '<Assignments><Assignment><Guid>D</Guid></Assignment></Assignments>',
+        ], $logger);
+
+        $result = $api->getAllAssignmentsWithItems();
+
+        $this->assertCount(2, $result);
+        $this->assertStringContainsString('<Guid>A</Guid>', $result[0]['assignment']);
+        $this->assertStringContainsString('<Guid>D</Guid>', $result[1]['assignment']);
+    }
+
+    #[TestDox('returns an empty list when every assignment is internal')]
+    public function testOnlyInternalAssignments(): void
+    {
+        $api = $this->api([
+            self::LIST_URL => '<Assignments><Assignment><Guid>A</Guid><IsInternal>1</IsInternal></Assignment></Assignments>',
+        ]);
+
+        $this->assertSame([], $api->getAllAssignmentsWithItems());
+    }
+
     #[TestDox('throws when assignments exist but none can be loaded')]
     public function testThrowsWhenNothingCanBeLoaded(): void
     {

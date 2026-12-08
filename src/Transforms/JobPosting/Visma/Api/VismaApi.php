@@ -72,13 +72,35 @@ class VismaApi
     }
 
     /**
+     * Assignments in the list feed, without internal ones.
+     *
+     * A feed ordered as "all ads" also lists ads published only internally,
+     * marked with IsInternal 1. They must not reach the public collection.
+     *
      * @return array<int, SimpleXMLElement>
      */
     private function getAssignments(): array
     {
-        $xml = $this->parse($this->fetchXml($this->getListUrl()));
+        $xml         = $this->parse($this->fetchXml($this->getListUrl()));
+        $assignments = $xml->xpath('//Assignment') ?: [];
+        $external    = array_values(array_filter(
+            $assignments,
+            fn (SimpleXMLElement $assignment): bool => !$this->isInternal($assignment)
+        ));
 
-        return $xml->xpath('//Assignment') ?: [];
+        $skipped = count($assignments) - count($external);
+        if ($skipped > 0) {
+            $this->logger->info("Skipped {$skipped} internal Visma assignment(s)");
+        }
+
+        return $external;
+    }
+
+    private function isInternal(SimpleXMLElement $assignment): bool
+    {
+        $value = strtolower(trim((string) $assignment->IsInternal));
+
+        return $value === '1' || $value === 'true';
     }
 
     private function getListUrl(): string
