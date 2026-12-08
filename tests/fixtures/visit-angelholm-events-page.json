@@ -1,0 +1,57 @@
+{
+  "found": 1,
+  "out_of": 1,
+  "page": 1,
+  "per_page": 20,
+  "hits": [
+    {
+      "document": {
+        "@context": { "municipio": "https://schema.municipio.tech/schema.jsonld", "schema": "https://schema.org" },
+        "@id": "AHLM-1234",
+        "@type": "Event",
+        "identifier": "AHLM-1234",
+        "name": "Julkonsert i kyrkan",
+        "description": ["<p>Välkommen på julkonsert.</p>"],
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "eventSchedule": [
+          { "@type": "Schedule", "startDate": "2026-12-13 18:00:00", "endDate": "2026-12-13 19:30:00", "description": null }
+        ],
+        "eventStatus": "https://schema.org/EventScheduled",
+        "image": [
+          { "@type": "ImageObject", "name": "Kyrkan", "description": "Kyrkan i snö", "url": "https://visit.example/wp-content/uploads/kyrkan.jpg" }
+        ],
+        "isAccessibleForFree": false,
+        "keywords": [
+          { "@type": "DefinedTerm", "name": "Musik", "inDefinedTermSet": { "@type": "DefinedTermSet", "name": "category" } }
+        ],
+        "location": [
+          { "@type": "Place", "name": "Ängelholms kyrka", "address": "Kyrkogatan 1, 262 32 Ängelholm", "latitude": 56.2428, "longitude": 12.8622 }
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "url": "https://example.com/biljetter",
+            "priceSpecification": { "@type": "PriceSpecification", "name": "Vuxen", "price": 150, "priceCurrency": "SEK" }
+          }
+        ],
+        "organizer": [
+          { "@type": "Organization", "name": "Ängelholms församling", "email": "info@example.com", "telephone": "0431-00 00 00", "url": "https://example.com" }
+        ],
+        "physicalAccessibilityFeatures": ["Hiss/ramp"],
+        "potentialAction": [],
+        "startDate": "2026-12-13T18:00:00+01:00",
+        "endDate": "2026-12-13T19:30:00+01:00",
+        "url": "",
+        "typicalAgeRange": null,
+        "x-created-by": "engelholm://wordpress",
+        "x-source": "internal",
+        "x-permalink": "https://visit.example/evenemang/julkonsert-i-kyrkan/",
+        "x-modified": "2026-12-01T09:00:00+01:00",
+        "x-place": { "id": 88, "type": "location", "name": "Ängelholms kyrka", "url": "https://visit.example/platser/kyrkan/" },
+        "x-admission": { "fee": "fee" },
+        "x-themes": [],
+        "x-areas": []
+      }
+    }
+  ]
+}
