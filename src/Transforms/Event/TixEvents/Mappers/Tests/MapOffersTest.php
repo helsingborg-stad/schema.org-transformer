@@ -9,6 +9,7 @@ use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Municipio\Schema\Schema;
 use SchemaTransformer\Transforms\Event\TixEvents\Mappers\MapOffers;
+use SchemaTransformer\Transforms\Event\TixEvents\TixEventTransform;
 
 #[CoversClass(MapOffers::class)]
 final class MapOffersTest extends TestCase
@@ -380,6 +381,84 @@ final class MapOffersTest extends TestCase
                                 ->url('https://example.org/book.jpg')
                         )
 
+                ])
+        );
+    }
+
+    #[TestDox('Test mapping of purchase URL')]
+    public function testMapPurchaseUrl(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapOffers(
+                false,
+                (new TixEventTransform('idprefix'))
+                    ->withPurchaseDomainForOrganization('Test organization', 'https://tickets.se/')
+            ),
+            '{
+                "EventGroupId": 26538,
+                "Organisation": "Test organization",
+                "Dates": [
+                    {
+                        "EventId": 110395,
+                        "DefaultEventGroupId": 26538,
+                        "OnlineSaleStart": "2025-09-03T12:00:00+02:00",
+                        "OnlineSaleEnd": "2025-09-27T22:00:00+02:00",
+                        "PurchaseUrls": [
+                            {
+                                "LanguageName": "Svensk",
+                                "Culture": "sv-SE",
+                                "TwoLetterCulture": "sv",
+                                "Link": "https://example.se/se/tickets/1234",
+                                "QueueLink": ""
+                            },
+                            {
+                                "LanguageName": "English",
+                                "Culture": "en-GB",
+                                "TwoLetterCulture": "en",
+                                "Link": "https://example.co.uk/en/tickets/1234",
+                                "QueueLink": ""
+                            }
+                        ],
+                        "Prices": [
+                            {
+                                "TicketType": "Ordinarie",
+                                "Prices": [
+                                    {
+                                        "Price": 195
+                                    }
+                                ]
+                            },
+                            {
+                                "TicketType": "Sofierokortet 2025",
+                                "Prices": [
+                                    {
+                                        "Price": 145
+                                    }
+                                ]
+                            }
+                        ]
+                    }
+                ]
+            }',
+            Schema::event()
+                ->offers([
+                    Schema::offer()
+                        ->url('https://tickets.se/se/tickets/1234')
+                        ->mainEntityOfPage('https://tickets.se/se/tickets/1234')
+                        ->availabilityStarts('2025-09-03T12:00:00+02:00')
+                        ->availabilityEnds('2025-09-27T22:00:00+02:00')
+                        ->priceSpecification([
+                            Schema::priceSpecification()
+                                ->name('Ordinarie')
+                                ->description('Ordinarie')
+                                ->priceCurrency('SEK')
+                                ->price(195),
+                            Schema::priceSpecification()
+                                ->name('Sofierokortet 2025')
+                                ->description('Sofierokortet 2025')
+                                ->priceCurrency('SEK')
+                                ->price(145)
+                        ])
                 ])
         );
     }

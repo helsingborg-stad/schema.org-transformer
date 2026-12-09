@@ -6,10 +6,12 @@ namespace SchemaTransformer\Transforms\Event\TixEvents\Mappers;
 
 use Municipio\Schema\Schema;
 use Municipio\Schema\Event;
+use SchemaTransformer\Transforms\Event\TixEvents\Fixups\MapPurchaseDomainInterface;
+use SchemaTransformer\Transforms\Event\TixEvents\Fixups\NullMapPurchaseDomain;
 
 class MapOffers extends AbstractTixDataMapper
 {
-    public function __construct(private ?bool $includeProducts = false)
+    public function __construct(private ?bool $includeProducts = false, private MapPurchaseDomainInterface $mapPurchaseDomain = new NullMapPurchaseDomain())
     {
         parent::__construct();
     }
@@ -24,20 +26,20 @@ class MapOffers extends AbstractTixDataMapper
         );
     }
 
-    private function tryCreatePurchaseOffers($data): ?array
+    private function tryCreatePurchaseOffers(array $data): ?array
     {
         // Iterate eagerly to find the first date with purchase and prices
         foreach ($this->getValidDatesFromSource($data) as $date) {
-            $offers = $this->tryCreatePurchaseOffersFromDateLikeObject($date);
+            $offers = $this->tryCreatePurchaseOffersFromDateLikeObject($data, $date);
             if ($offers !== null) {
                 return $offers;
             }
         }
         // Test if event group itself has purchase and prices
-        return $this->tryCreatePurchaseOffersFromDateLikeObject($data); // No valid offers found
+        return $this->tryCreatePurchaseOffersFromDateLikeObject($data, $data); // No valid offers found
     }
 
-    private function tryCreatePurchaseOffersFromDateLikeObject($dateLike): ?array
+    private function tryCreatePurchaseOffersFromDateLikeObject(array $data, $dateLike = null): ?array
     {
         // Iterate eagerly to find the first date with products and prices
         $purchaseUrls = array_filter(
@@ -57,8 +59,12 @@ class MapOffers extends AbstractTixDataMapper
                 Schema::offer()
                     ->availabilityStarts($dateLike['OnlineSaleStart'] ?? null)
                     ->availabilityEnds($dateLike['OnlineSaleEnd'] ?? null)
-                    ->url($purchaseUrl['Link'] ?? null)
-                    ->mainEntityOfPage($purchaseUrl['Link'] ?? null)
+                    ->url(
+                        $this->mapPurchaseDomain->mapPurchaseUrl($data, $purchaseUrl['Link'] ?? null)
+                    )
+                    ->mainEntityOfPage(
+                        $this->mapPurchaseDomain->mapPurchaseUrl($data, $purchaseUrl['Link'] ?? null)
+                    )
 
                 ->priceSpecification(
                     array_values(
@@ -87,29 +93,29 @@ class MapOffers extends AbstractTixDataMapper
         return null;
     }
 
-    private function tryCreateProductOffers($data): ?array
+    private function tryCreateProductOffers(array $data): ?array
     {
         // Iterate eagerly to find the first date with products
         foreach ($this->getValidDatesFromSource($data) as $date) {
-            $offers = $this->tryCreateProductOffersFromDateLikeObject($date);
+            $offers = $this->tryCreateProductOffersFromDateLikeObject($data, $date);
             if ($offers !== null) {
                 return $offers;
             }
         }
         // Test if event group itself has products
-        return $this->tryCreateProductOffersFromDateLikeObject($data); // No valid offers found
+        return $this->tryCreateProductOffersFromDateLikeObject($data, $data); // No valid offers found
     }
 
-    private function tryCreateProductOffersFromDateLikeObject($data): ?array
+    private function tryCreateProductOffersFromDateLikeObject(array $data, mixed $dateLike): ?array
     {
         $productPurchaseUrls = array_filter(
-            $data['ProductPurchaseUrls'] ?? [],
+            $dateLike['ProductPurchaseUrls'] ?? [],
             fn ($d) => $d['Culture'] === 'sv-SE'
         );
         if (empty($productPurchaseUrls)) {
             return null;
         }
-        $products = $data['Products'] ?? null;
+        $products = $dateLike['Products'] ?? null;
         if (empty($products)) {
             return null;
         }
@@ -119,8 +125,8 @@ class MapOffers extends AbstractTixDataMapper
         foreach ($products as $product) {
             return [
                 Schema::offer()
-                    ->url($link)
-                    ->mainEntityOfPage($link)
+                    ->url($this->mapPurchaseDomain->mapPurchaseUrl($data, $link))
+                    ->mainEntityOfPage($this->mapPurchaseDomain->mapPurchaseUrl($data, $link))
                     ->name($product['Name'] ?? null)
                     ->description($product['Description'] ?? null)
                     ->priceSpecification(
