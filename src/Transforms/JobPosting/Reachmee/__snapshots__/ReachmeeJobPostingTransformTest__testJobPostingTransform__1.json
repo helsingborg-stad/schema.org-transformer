@@ -36,12 +36,7 @@
         "employmentUnit": [
             {
                 "@type": "Organization",
-                "name": "nameorgunit_2",
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressRegion": "name_1",
-                    "addressLocality": "name_2"
-                }
+                "name": "nameorgunit_2"
             }
         ],
         "hiringOrganization": [
