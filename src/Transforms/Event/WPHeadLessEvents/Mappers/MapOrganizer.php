@@ -24,7 +24,7 @@ class MapOrganizer extends AbstractWPHeadlessEventMapper
                         fn ($term) =>
                             ($term['taxonomy'] ?? null) === 'organization'
                                 ? Schema::organization()
-                                    ->name($term['name'] ?? null)
+                                    ->name(self::htmlDecode($term['name'] ?? null))
                                     ->address($term['acf']['address'] ?? null)
                                     ->url($term['acf']['url'] ?? null)
                                     ->email($term['acf']['email'] ?? null)

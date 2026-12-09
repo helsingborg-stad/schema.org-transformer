@@ -18,13 +18,15 @@ $options    = new \SchemaTransformer\Run\Cli\Options();
 $lockRunner->lock();
 
 $httpReaderPath = getenv('TIX_EVENTS_API_URL');
-$transformer    = new TixEventTransform(
-    'TIX',
-    [
-        fn($item) => !str_starts_with($item['Name'] ?? '', 'Sofiero Entré'),
-        fn($item) => !str_starts_with($item['Name'] ?? '', 'Terrasspaket'),
-    ]
-);
+$transformer    = (new TixEventTransform('TIX'))
+    ->withFilters([
+        // fn($item) => !str_starts_with($item['Name'] ?? '', 'Sofiero Entré'),
+        // fn($item) => !str_starts_with($item['Name'] ?? '', 'Terrasspaket'),
+    ])
+    ->withPurchaseDomainForOrganization('Helsingborgs Konserthus', 'https://biljett.helsingborgskonserthus.se')
+    ->withPurchaseDomainForOrganization('Sofiero slott & slottsträdgård', 'https://biljett.sofiero.se')
+    ->withPurchaseDomainForOrganization('Helsingborgs stadsteater', 'https://biljett.helsingborgsstadsteater.se')
+    ->withPurchaseDomainForOrganization('Helsingborg Arena', 'https://biljett.helsingborgarenaochscen.se');
 
 $reader  = new HttpReader($httpReaderPath, $transformer, [ 'Content-Type' => 'application/json', 'Accept' => 'application/json', ], new WordpressPaginator(), $logger);
 $storage = StorageFactory::create(
