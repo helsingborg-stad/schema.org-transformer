@@ -31,7 +31,7 @@ $storage = StorageFactory::create(
     target: $options->getTarget(),
     logger: $logger,
     options: [
-        'collection'            => TypesenseCollection::EventTest,
+        'collection'            => TypesenseCollection::Event,
         'collectionClearFilter' => ['filter_by' => 'x-created-by:=municipio://schema.org-transformer/tix'],
     ],
 );
