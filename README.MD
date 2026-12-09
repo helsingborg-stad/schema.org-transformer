@@ -72,6 +72,7 @@ The scripts accept `--target=console` and `--target=typesense`. The default is `
 | `run/Event.legacy.php` | `WP_LEGACY_EVENTS_API_URL` | `WPLegacyEventTransform` | `Event` | `WordpressPaginator` |
 | `run/Event.library.php` | `AXIELL_EVENTS_URL` | `AxiellEventTransform` | `Event` | `NullPaginator` |
 | `run/Event.tix.php` | `TIX_EVENTS_API_URL` | `TixEventTransform` | `Event` | `WordpressPaginator` |
+| `run/Event.visitangelholm.php` | `VISIT_ANGELHOLM_EVENTS_API_URL` | `VisitAngelholmEventTransform` | `Event` | `WordpressPaginator` |
 | `run/ExhibitionEvent.php` | `WORDPRESS_EXHIBITION_EVENT_PATH` | `WPExhibitionEventTransform` | `ExhibitionEvent` | `WordpressPaginator` |
 | `run/JobPosting.public.php` | `REACHMEE_HELSINGBORG_PATH` | `ReachmeeJobPostingTransform` | `JobPosting.public` | `NullPaginator` |
 | `run/JobPosting.private.php` | `REACHMEE_INTRANAT_HELSINGBORG_PATH` | `ReachmeeJobPostingTransform` | `JobPosting.private` | `NullPaginator` |
@@ -98,6 +99,7 @@ The `run/*` scripts expect these variables unless noted otherwise:
 - `WP_LEGACY_EVENTS_API_URL`
 - `AXIELL_EVENTS_URL`
 - `TIX_EVENTS_API_URL`
+- `VISIT_ANGELHOLM_EVENTS_API_URL`
 - `WORDPRESS_EXHIBITION_EVENT_PATH`
 - `REACHMEE_HELSINGBORG_PATH`
 - `REACHMEE_INTRANAT_HELSINGBORG_PATH`
@@ -106,6 +108,13 @@ The `run/*` scripts expect these variables unless noted otherwise:
 - `STRATSYS_INNOVATION_PATH`
 - `WP_SPONSOR_DEMAND_PATH`
 - `WP_SPONSOR_OFFER_PATH`
+
+### Visit Ängelholm events
+
+`VISIT_ANGELHOLM_EVENTS_API_URL` points at the Visit Ängelholm events API, for example
+`https://{domain}/wp-json/engelholm-events/v1/events?per_page=100`.
+The documents are already schema.org Events. `run/Event.visitangelholm.php` passes the transform a filter
+that skips the events Visit Ängelholm imported from this platform.
 
 ### Additional Stratsys OAuth configuration
 
@@ -123,6 +132,7 @@ After a successful run, a script triggers its monitor webhook when the correspon
 - `WP_LEGACY_EVENTS_MONITOR_URL`
 - `AXIELL_EVENTS_MONITOR_URL`
 - `TIX_EVENTS_MONITOR_URL`
+- `VISIT_ANGELHOLM_EVENTS_MONITOR_URL`
 - `WORDPRESS_EXHIBITION_EVENTS_MONITOR_URL`
 - `REACHMEE_HELSINGBORG_MONITOR_URL`
 - `REACHMEE_INTRANAT_HELSINGBORG_MONITOR_URL`
