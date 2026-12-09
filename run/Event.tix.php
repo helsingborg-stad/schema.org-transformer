@@ -21,8 +21,8 @@ $httpReaderPath = getenv('TIX_EVENTS_API_URL');
 $transformer    = new TixEventTransform(
     'TIX',
     [
-        fn($item) => !str_starts_with($item['Name'] ?? '', 'Sofiero Entré'),
-        fn($item) => !str_starts_with($item['Name'] ?? '', 'Terrasspaket'),
+        // fn($item) => !str_starts_with($item['Name'] ?? '', 'Sofiero Entré'),
+        // fn($item) => !str_starts_with($item['Name'] ?? '', 'Terrasspaket'),
     ]
 );
 
