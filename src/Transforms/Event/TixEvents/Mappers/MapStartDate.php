@@ -20,7 +20,7 @@ class MapStartDate extends AbstractTixDataMapper
             $this->getValidDatesFromSource($data)
         ));
         return empty($startDates) ? $event : $event->startDate(
-            min($startDates)
+            self::formatDate(min($startDates))
         );
     }
 }

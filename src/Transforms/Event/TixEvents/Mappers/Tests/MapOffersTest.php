@@ -25,8 +25,8 @@ final class MapOffersTest extends TestCase
                     {
                         "EventId": 110395,
                         "DefaultEventGroupId": 26538,
-                        "OnlineSaleStart": "2025-09-03T12:00:00+02:00",
-                        "OnlineSaleEnd": "2025-09-27T22:00:00+02:00",
+                        "OnlineSaleStart": "2025-09-03T12:00:00+00:00",
+                        "OnlineSaleEnd": "2025-09-27T22:00:00+00:00",
                         "PurchaseUrls": [
                             {
                                 "LanguageName": "Svensk",
@@ -69,8 +69,8 @@ final class MapOffersTest extends TestCase
                     Schema::offer()
                         ->url('https://example.com/se/tickets/1234')
                         ->mainEntityOfPage('https://example.com/se/tickets/1234')
-                        ->availabilityStarts('2025-09-03T12:00:00+02:00')
-                        ->availabilityEnds('2025-09-27T22:00:00+02:00')
+                        ->availabilityStarts('2025-09-03 12:00:00')
+                        ->availabilityEnds('2025-09-27 22:00:00')
                         ->priceSpecification([
                             Schema::priceSpecification()
                                 ->name('Ordinarie')
@@ -95,8 +95,8 @@ final class MapOffersTest extends TestCase
             '{
                 "EventId": 456,
                 "DefaultEventGroupId": 123,
-                "OnlineSaleStart": "2025-09-03T12:00:00+02:00",
-                "OnlineSaleEnd": "2025-09-27T23:00:00+02:00",
+                "OnlineSaleStart": "2025-09-03T12:00:00+00:00",
+                "OnlineSaleEnd": "2025-09-27T23:00:00+00:00",
                 "PurchaseUrls": [
                     {
                         "LanguageName": "Svensk",
@@ -137,8 +137,8 @@ final class MapOffersTest extends TestCase
                     Schema::offer()
                         ->url('https://example.com/se/tickets/12345')
                         ->mainEntityOfPage('https://example.com/se/tickets/12345')
-                        ->availabilityStarts('2025-09-03T12:00:00+02:00')
-                        ->availabilityEnds('2025-09-27T23:00:00+02:00')
+                        ->availabilityStarts('2025-09-03 12:00:00')
+                        ->availabilityEnds('2025-09-27 23:00:00')
                         ->priceSpecification([
                             Schema::priceSpecification()
                                 ->name('Ordinarie')
@@ -278,8 +278,8 @@ final class MapOffersTest extends TestCase
                     {
                         "EventId": 110395,
                         "DefaultEventGroupId": 26538,
-                        "OnlineSaleStart": "2025-09-03T12:00:00+02:00",
-                        "OnlineSaleEnd": "2025-09-27T22:00:00+02:00",
+                        "OnlineSaleStart": "2025-09-03T12:00:00+00:00",
+                        "OnlineSaleEnd": "2025-09-27T22:00:00+00:00",
                         "PurchaseUrls": [
                             {
                                 "LanguageName": "Svensk",
@@ -347,8 +347,8 @@ final class MapOffersTest extends TestCase
                     Schema::offer()
                         ->url('https://example.com/se/tickets/1234')
                         ->mainEntityOfPage('https://example.com/se/tickets/1234')
-                        ->availabilityStarts('2025-09-03T12:00:00+02:00')
-                        ->availabilityEnds('2025-09-27T22:00:00+02:00')
+                        ->availabilityStarts('2025-09-03 12:00:00')
+                        ->availabilityEnds('2025-09-27 22:00:00')
                         ->priceSpecification([
                             Schema::priceSpecification()
                                 ->name('Ordinarie')
@@ -401,8 +401,8 @@ final class MapOffersTest extends TestCase
                     {
                         "EventId": 110395,
                         "DefaultEventGroupId": 26538,
-                        "OnlineSaleStart": "2025-09-03T12:00:00+02:00",
-                        "OnlineSaleEnd": "2025-09-27T22:00:00+02:00",
+                        "OnlineSaleStart": "2025-09-03T12:00:00+00:00",
+                        "OnlineSaleEnd": "2025-09-27T22:00:00+00:00",
                         "PurchaseUrls": [
                             {
                                 "LanguageName": "Svensk",
@@ -445,8 +445,8 @@ final class MapOffersTest extends TestCase
                     Schema::offer()
                         ->url('https://tickets.se/se/tickets/1234')
                         ->mainEntityOfPage('https://tickets.se/se/tickets/1234')
-                        ->availabilityStarts('2025-09-03T12:00:00+02:00')
-                        ->availabilityEnds('2025-09-27T22:00:00+02:00')
+                        ->availabilityStarts('2025-09-03 12:00:00')
+                        ->availabilityEnds('2025-09-27 22:00:00')
                         ->priceSpecification([
                             Schema::priceSpecification()
                                 ->name('Ordinarie')

@@ -20,8 +20,8 @@ class MapEventSchedule extends AbstractTixDataMapper
             array_values(
                 array_map(
                     fn($d) => Schema::schedule()
-                            ->startDate($d['StartDate'] ?? null)
-                            ->endDate($d['EndDate'] ?? null)
+                            ->startDate(self::formatDate($d['StartDate'] ?? null))
+                            ->endDate(self::formatDate($d['EndDate'] ?? null))
                             ->identifier($this->formatId((string)$data['EventGroupId'] ?? '') . '_' . ($d['EventId'] ?? '')),
                     $this->getValidDatesFromSource($data)
                 )

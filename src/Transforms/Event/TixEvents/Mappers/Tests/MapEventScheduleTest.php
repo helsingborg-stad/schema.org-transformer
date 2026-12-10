@@ -25,27 +25,27 @@ final class MapEventScheduleTest extends TestCase
                     {
                         "EventId": 1,
                         "DefaultEventGroupId": 123,
-                        "StartDate": "2024-10-01T18:00:00+02:00",
-                        "EndDate": "2024-10-01T20:00:00+02:00"
+                        "StartDate": "2024-10-01T18:00:00+00:00",
+                        "EndDate": "2024-10-01T20:00:00+00:00"
                     },
                     {
                         "NOTE": "This event should be ignored since it belongs to another group",
                         "EventId": 2,
                         "DefaultEventGroupId": 555,
-                        "StartDate": "2024-10-15T18:00:00+02:00",
-                        "EndDate": "2024-10-15T20:00:00+02:00"
+                        "StartDate": "2024-10-15T18:00:00+00:00",
+                        "EndDate": "2024-10-15T20:00:00+00:00"
                     },
                     {
                         "NOTE": "This event should be ignored since it has no EventId",
                         "DefaultEventGroupId": 123,
-                        "StartDate": "2024-10-15T18:00:00+02:00",
-                        "EndDate": "2024-10-15T20:00:00+02:00"
+                        "StartDate": "2024-10-15T18:00:00+00:00",
+                        "EndDate": "2024-10-15T20:00:00+00:00"
                     },
                     {
                         "EventId": 10,
                         "DefaultEventGroupId": 123,
-                        "StartDate": "2024-10-15T18:00:00+02:00",
-                        "EndDate": "2024-10-15T20:00:00+02:00"
+                        "StartDate": "2024-10-15T18:00:00+00:00",
+                        "EndDate": "2024-10-15T20:00:00+00:00"
                     }
                 ]
             }',
@@ -53,12 +53,12 @@ final class MapEventScheduleTest extends TestCase
                 ->eventSchedule([
                     Schema::schedule()
                         ->identifier('tix_123_1')
-                        ->startDate('2024-10-01T18:00:00+02:00')
-                        ->endDate('2024-10-01T20:00:00+02:00'),
+                        ->startDate('2024-10-01 18:00:00')
+                        ->endDate('2024-10-01 20:00:00'),
                     Schema::schedule()
                         ->identifier('tix_123_10')
-                        ->startDate('2024-10-15T18:00:00+02:00')
-                        ->endDate('2024-10-15T20:00:00+02:00')
+                        ->startDate('2024-10-15 18:00:00')
+                        ->endDate('2024-10-15 20:00:00')
                 ])
         );
     }

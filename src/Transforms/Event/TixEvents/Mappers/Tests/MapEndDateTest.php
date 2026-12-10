@@ -24,32 +24,32 @@ final class MapEndDateTest extends TestCase
                 {
                     "EventId": 1,
                     "DefaultEventGroupId": 123,
-                    "StartDate": "2024-10-01T18:00:00+02:00",
-                    "EndDate": "2024-10-01T20:00:00+02:00"
+                    "StartDate": "2024-10-01T18:00:00+00:00",
+                    "EndDate": "2024-10-01T20:00:00+00:00"
                 },
                 {
                     "NOTE": "This event should be ignored since it belongs to another group",
                     "EventId": 2,
                     "DefaultEventGroupId": 555,
-                    "StartDate": "2024-10-15T18:00:00+02:00",
-                    "EndDate": "2024-10-15T20:00:00+02:00"
+                    "StartDate": "2024-10-15T18:00:00+00:00",
+                    "EndDate": "2024-10-15T20:00:00+00:00"
                 },
                 {
                     "NOTE": "This event should be ignored since it has no EventId",
                     "DefaultEventGroupId": 123,
-                    "StartDate": "2024-10-15T18:00:00+02:00",
-                    "EndDate": "2024-10-15T20:00:00+02:00"
+                    "StartDate": "2024-10-15T18:00:00+00:00",
+                    "EndDate": "2024-10-15T20:00:00+00:00"
                 },
                 {
                     "EventId": 10,
                     "DefaultEventGroupId": 123,
-                    "StartDate": "2024-10-15T18:00:00+02:00",
-                    "EndDate": "2024-10-15T20:00:00+02:00"
+                    "StartDate": "2024-10-15T18:00:00+00:00",
+                    "EndDate": "2024-10-15T20:00:00+00:00"
                 }
             ]
         }',
             Schema::event()
-                ->endDate('2024-10-15T20:00:00+02:00')
+                ->endDate('2024-10-15 20:00:00')
         );
     }
 

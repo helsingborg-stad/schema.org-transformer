@@ -27,4 +27,9 @@ abstract class AbstractTixDataMapper implements TixDataMapperInterface
             fn ($d) => !empty($d['EventId']) && $d['DefaultEventGroupId'] === $data['EventGroupId']
         );
     }
+
+    protected static function formatDate(?string $date): ?string
+    {
+        return $date ? date('Y-m-d H:i:s', strtotime($date)) : null;
+    }
 }

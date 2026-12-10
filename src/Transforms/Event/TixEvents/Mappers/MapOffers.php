@@ -57,8 +57,8 @@ class MapOffers extends AbstractTixDataMapper
         foreach ($purchaseUrls as $purchaseUrl) {
             return [
                 Schema::offer()
-                    ->availabilityStarts($dateLike['OnlineSaleStart'] ?? null)
-                    ->availabilityEnds($dateLike['OnlineSaleEnd'] ?? null)
+                    ->availabilityStarts(self::formatDate($dateLike['OnlineSaleStart'] ?? null))
+                    ->availabilityEnds(self::formatDate($dateLike['OnlineSaleEnd'] ?? null))
                     ->url(
                         $this->mapPurchaseDomain->mapPurchaseUrl($data, $purchaseUrl['Link'] ?? null)
                     )

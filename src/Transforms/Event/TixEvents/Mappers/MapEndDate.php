@@ -19,7 +19,7 @@ class MapEndDate extends AbstractTixDataMapper
             $this->getValidDatesFromSource($data)
         ));
         return empty($endDates) ? $event : $event->endDate(
-            max($endDates)
+            self::formatDate(max($endDates))
         );
     }
 }
