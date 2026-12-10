@@ -6,6 +6,7 @@ namespace SchemaTransformer\Transforms\Event\TixEvents\Mappers;
 
 use Municipio\Schema\Event;
 use SchemaTransformer\Transforms\TransformBase;
+use DateTime;
 
 abstract class AbstractTixDataMapper implements TixDataMapperInterface
 {
@@ -30,6 +31,6 @@ abstract class AbstractTixDataMapper implements TixDataMapperInterface
 
     protected static function formatDate(?string $date): ?string
     {
-        return $date ? date('Y-m-d H:i:s', strtotime($date)) : null;
+        return $date ? (new DateTime($date))->format('Y-m-d H:i:s') : null;
     }
 }
