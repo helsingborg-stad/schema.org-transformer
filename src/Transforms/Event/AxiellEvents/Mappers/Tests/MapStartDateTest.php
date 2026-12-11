@@ -22,7 +22,7 @@ final class MapStartDateTest extends TestCase
             '{
                 "startDate": "2024-06-01T12:00:00Z"
             }',
-            Schema::event()->startDate('2024-06-01T14:00:00')
+            Schema::event()->startDate('2024-06-01T12:00:00.000Z')
         );
     }
 

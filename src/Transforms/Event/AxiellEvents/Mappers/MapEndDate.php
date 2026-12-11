@@ -17,6 +17,6 @@ class MapEndDate extends AbstractAxiellEventsDataMapper
     public function map(Event $event, array $data): Event
     {
         return $event
-            ->endDate(DateUtils::toLocalDate($data['endDate'] ?? null));
+            ->endDate(DateUtils::formatDate($data['endDate'] ?? null));
     }
 }
