@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "5c68f1f658f7646a9b38112a3c28c43e",
+    "content-hash": "50bc7d75e8d87ff6712e40a9d49b31f2",
     "packages": [
         {
             "name": "clue/stream-filter",
