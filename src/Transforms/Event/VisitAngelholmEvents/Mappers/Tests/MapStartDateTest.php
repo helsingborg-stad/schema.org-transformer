@@ -25,7 +25,7 @@ final class MapStartDateTest extends TestCase
             )
             ->expectMapperToConvertSourceTo(
                 new MapStartDate(),
-                '{"startDate": "13 december", "NOTE": "Will never occur in the wild"}',
+                '{"startDate": "13 december 2026", "NOTE": "Will never occur in the wild"}',
                 Schema::event()->startDate('2026-12-12T23:00:00.000Z')
             )
             ->expectMapperToConvertSourceTo(
