@@ -23,7 +23,7 @@ class DateUtils
 
     /**
      * Parses a date string assumed to be in timezone local time and converts it to UTC with milliseconds.
-     * @param string|null $date The input date string.
+     * @param mixed $date The input date string.
      * @param string $timezone The timezone of the input date string.
      * @return string|null The formatted date string in UTC or null if invalid.
      */
