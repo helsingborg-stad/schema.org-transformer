@@ -6,6 +6,7 @@ namespace SchemaTransformer\Transforms\Event\NorticEvents\Mappers;
 
 use Municipio\Schema\Event;
 use Municipio\Schema\Schema;
+use SchemaTransformer\Util\DateUtils;
 
 class MapEventSchedule extends AbstractNorticEventDataMapper
 {
@@ -13,29 +14,12 @@ class MapEventSchedule extends AbstractNorticEventDataMapper
     {
         $schedules = array_map(
             fn (array $show) => Schema::schedule()
-                ->startDate($show['startDate'] ?? null)
-                ->endDate($this->getShowEndDate($show))
+                ->startDate(DateUtils::formatDate($show['startDate'] ?? null))
+                ->endDate(DateUtils::formatDate(self::getShowEndDate($show)))
                 ->url($show['link'] ?? null),
-            $this->getShows($data)
+            self::getShows($data)
         );
 
         return $event->eventSchedule($schedules);
-    }
-
-    private function getShowEndDate(array $show): ?string
-    {
-        $startDate = $show['startDate'] ?? null;
-        $duration  = $show['playTimeInMinutes'] ?? null;
-
-        if (!is_string($startDate) || !is_numeric($duration) || (int) $duration <= 0) {
-            return null;
-        }
-
-        $start = \DateTimeImmutable::createFromFormat('!Y-m-d H:i', $startDate);
-        if ($start === false) {
-            return null;
-        }
-
-        return $start->modify('+' . (int) $duration . ' minutes')->format('Y-m-d H:i');
     }
 }

@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SchemaTransformer\Transforms\Event\NorticEvents\Mappers;
 
 use Municipio\Schema\Event;
+use SchemaTransformer\Util\DateUtils;
 
 class MapStartDate extends AbstractNorticEventDataMapper
 {
@@ -15,6 +16,6 @@ class MapStartDate extends AbstractNorticEventDataMapper
             $this->getShows($data)
         ));
 
-        return $event->startDate($dates === [] ? null : min($dates));
+        return $event->startDate($dates === [] ? null : DateUtils::formatDate(min($dates)));
     }
 }

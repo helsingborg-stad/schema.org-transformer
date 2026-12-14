@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Explore the dates</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container py-5">
+        <div class="mb-3">
+            <label for="date-input" class="form-label">Enter a date</label>
+            <input type="text" class="form-control" id="date-input" placeholder="">
+        </div>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th scope="col">JSON</th>
+                    <th scope="col">Local</th>
+                    <th scope="col">ISO</th>
+                    <th scope="col">UTC</th>
+                </tr>
+            </thead>
+            <tbody id="date-table-body">
+            </tbody>
+        </table>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            $('#date-input').on('input', buildDateTable);
+            $('#date-input').val(new Date().toLocaleString());
+            buildDateTable();
+        });
+        function buildDateTable() {
+            function addMonths(date, months) {
+                let d = new Date(date);
+                d.setMonth(d.getMonth() + months);
+                return d;
+            }
+            const date = new Date($('#date-input').val());
+            const tableBody = $('#date-table-body');
+            tableBody.empty();
+            if (!isNaN(date.getTime())) {
+                $dates = new Array(12)
+                    .fill(0)
+                    .map((_, i) => addMonths(date, i))
+                tableBody.append(
+                    $dates.map(d => `
+                        <tr>
+                            <td>${d.toJSON()}</td>
+                            <td>${d.toLocaleString()}</td>
+                            <td>${d.toISOString()}</td>
+                            <td>${d.toUTCString()}</td>
+                        </tr>
+                    `).join('')
+                );
+            }
+        }
+    </script>
+</body>
+</html>

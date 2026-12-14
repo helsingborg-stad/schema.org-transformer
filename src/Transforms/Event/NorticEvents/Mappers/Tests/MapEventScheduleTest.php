@@ -18,11 +18,15 @@ final class MapEventScheduleTest extends TestCase
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapEventSchedule(),
-            '{"shows":[{"startDate":"2026-11-27 19:00","playTimeInMinutes":60,"link":"https://example.com/show/1"}]}',
+            '{
+                "shows":[{
+                    "startDate":"2026-11-27 19:00",
+                    "playTimeInMinutes":60,
+                    "link":"https://example.com/show/1"}]}',
             Schema::event()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2026-11-27 19:00')
-                    ->endDate('2026-11-27 20:00')
+                    ->startDate('2026-11-27T18:00:00.000Z')
+                    ->endDate('2026-11-27T19:00:00.000Z')
                     ->url('https://example.com/show/1')
             ])
         );

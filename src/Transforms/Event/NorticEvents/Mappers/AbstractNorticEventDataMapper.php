@@ -20,8 +20,25 @@ abstract class AbstractNorticEventDataMapper implements NorticEventDataMapperInt
         return $this->transform->formatId($value);
     }
 
-    protected function getShows(array $data): array
+    protected static function getShows(array $data): array
     {
         return array_values(array_filter($data['shows'] ?? [], 'is_array'));
+    }
+
+    protected static function getShowEndDate(array $show): ?string
+    {
+        $startDate = $show['startDate'] ?? null;
+        $duration  = $show['playTimeInMinutes'] ?? null;
+
+        if (!is_string($startDate) || !is_numeric($duration) || (int) $duration <= 0) {
+            return null;
+        }
+
+        $start = \DateTimeImmutable::createFromFormat('!Y-m-d H:i', $startDate);
+        if ($start === false) {
+            return null;
+        }
+
+        return $start->modify('+' . (int) $duration . ' minutes')->format('Y-m-d H:i');
     }
 }
