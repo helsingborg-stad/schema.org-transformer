@@ -22,6 +22,7 @@ final class MapStartDateTest extends TestCase
             "EventGroupId": 123,
             "Dates": [
                 {
+                    "NOTE": "This event will be picked based on earliest startdate",
                     "EventId": 1,
                     "DefaultEventGroupId": 123,
                     "StartDate": "2024-10-01T18:00:00+02:00",
@@ -49,7 +50,7 @@ final class MapStartDateTest extends TestCase
             ]
         }',
             Schema::event()
-                ->startDate('2024-10-01 18:00:00')
+                ->startDate('2024-10-01T16:00:00.000Z')
         );
     }
 
