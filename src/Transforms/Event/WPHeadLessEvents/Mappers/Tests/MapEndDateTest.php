@@ -43,7 +43,7 @@ final class MapEndDateTest extends TestCase
                     ]
                 }
             }',
-            Schema::event()->endDate('2023-06-01T12:34:56+00:00')
+            Schema::event()->endDate('2023-06-01T10:34:56.000Z')
         );
     }
 
@@ -71,7 +71,7 @@ final class MapEndDateTest extends TestCase
                     ]
                 }
             }',
-            Schema::event()->endDate('2023-06-02T00:00:00+00:00')
+            Schema::event()->endDate('2023-06-01T22:00:00.000Z')
         );
     }
 

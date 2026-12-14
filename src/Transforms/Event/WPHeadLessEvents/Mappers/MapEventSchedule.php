@@ -52,8 +52,8 @@ class MapEventSchedule extends AbstractWPHeadlessEventMapper
 
         return [
             Schema::schedule()
-                ->startDate($startDateTime)
-                ->endDate($endDateTime)
+                ->startDate(self::mapDate($startDateTime))
+                ->endDate(self::mapDate($endDateTime))
                 ->description($occasion['description'] ?? null)
         ];
     }
@@ -73,8 +73,8 @@ class MapEventSchedule extends AbstractWPHeadlessEventMapper
                         $startDateTime = (!empty($occasion['startTime'])) ? date('Y-m-d H:i:s', strtotime($date->format('Y-m-d') . ' ' . $occasion['startTime'])) : null;
                         $endDateTime   = (!empty($occasion['endTime'])) ? date('Y-m-d H:i:s', strtotime($date->format('Y-m-d') . ' ' . $occasion['endTime'])) : null;
                         return Schema::schedule()
-                            ->startDate($startDateTime)
-                            ->endDate($endDateTime)
+                            ->startDate(self::mapDate($startDateTime))
+                            ->endDate(self::mapDate($endDateTime))
                             ->description($occasion['description'] ?? null);
                     },
                     WeeklyOccasion::getDatesInPeriod(

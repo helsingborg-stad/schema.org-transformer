@@ -24,7 +24,7 @@ class MapStartDate extends AbstractWPHeadlessEventMapper
 
 
         return $event->startDate(
-            empty($startDates) ? null : min($startDates)->format('c')
+            empty($startDates) ? null : self::formatDate(min($startDates))
         );
     }
 }
