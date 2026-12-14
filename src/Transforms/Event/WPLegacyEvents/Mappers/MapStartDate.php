@@ -21,7 +21,7 @@ class MapStartDate extends AbstractWPLegacyEventMapper
             $data['all_occasions'] ?? $data['occasions'] ?? []
         ));
         return empty($startDates) ? $event : $event->startDate(
-            min($startDates)
+            self::mapDate(min($startDates))
         );
     }
 }

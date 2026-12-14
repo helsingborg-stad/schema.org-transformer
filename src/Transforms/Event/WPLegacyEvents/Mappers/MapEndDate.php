@@ -21,7 +21,7 @@ class MapEndDate extends AbstractWPLegacyEventMapper
             $data['all_occasions'] ?? $data['occasions'] ?? []
         ));
         return empty($endDates) ? $event : $event->endDate(
-            max($endDates)
+            self::mapDate(max($endDates))
         );
     }
 }

@@ -6,6 +6,7 @@ namespace SchemaTransformer\Transforms\Event\WPLegacyEvents\Mappers;
 
 use Municipio\Schema\Event;
 use SchemaTransformer\Transforms\TransformBase;
+use SchemaTransformer\Util\DateUtils;
 
 abstract class AbstractWPLegacyEventMapper implements WPLegacyEventMapperInterface
 {
@@ -18,5 +19,10 @@ abstract class AbstractWPLegacyEventMapper implements WPLegacyEventMapperInterfa
     protected function formatId(string | int $value): string
     {
         return $this->transform->formatId($value);
+    }
+
+    protected static function mapDate(?string $date): ?string
+    {
+        return DateUtils::mapDate($date, 'Europe/Stockholm');
     }
 }
