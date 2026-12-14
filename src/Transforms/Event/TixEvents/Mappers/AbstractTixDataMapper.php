@@ -32,6 +32,6 @@ abstract class AbstractTixDataMapper implements TixDataMapperInterface
 
     protected static function formatDate(?string $date): ?string
     {
-        return DateUtils::formatDate($date);
+        return DateUtils::mapDate($date);
     }
 }

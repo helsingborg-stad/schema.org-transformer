@@ -18,8 +18,8 @@ class MapEventSchedule extends AbstractAxiellEventsDataMapper
                     empty($data['startDate'])
                         ? null
                         : Schema::schedule()
-                            ->startDate(DateUtils::formatDate($data['startDate'] ?? null))
-                            ->endDate(DateUtils::formatDate($data['endDate'] ?? null))
+                            ->startDate(DateUtils::mapDate($data['startDate'] ?? null))
+                            ->endDate(DateUtils::mapDate($data['endDate'] ?? null))
                             ->description(null)
                             ->url(null)
                 ])

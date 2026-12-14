@@ -16,6 +16,6 @@ class MapStartDate extends AbstractNorticEventDataMapper
             $this->getShows($data)
         ));
 
-        return $event->startDate($dates === [] ? null : DateUtils::formatDate(min($dates)));
+        return $event->startDate($dates === [] ? null : DateUtils::mapDate(min($dates)));
     }
 }

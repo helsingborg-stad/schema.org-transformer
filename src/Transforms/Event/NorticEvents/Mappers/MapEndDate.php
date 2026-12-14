@@ -16,6 +16,6 @@ class MapEndDate extends AbstractNorticEventDataMapper
             self::getShows($data)
         ));
 
-        return $event->endDate($dates === [] ? null : DateUtils::formatDate(max($dates)));
+        return $event->endDate($dates === [] ? null : DateUtils::mapDate(max($dates)));
     }
 }

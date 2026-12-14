@@ -14,8 +14,8 @@ class MapEventSchedule extends AbstractNorticEventDataMapper
     {
         $schedules = array_map(
             fn (array $show) => Schema::schedule()
-                ->startDate(DateUtils::formatDate($show['startDate'] ?? null))
-                ->endDate(DateUtils::formatDate(self::getShowEndDate($show)))
+                ->startDate(DateUtils::mapDate($show['startDate'] ?? null))
+                ->endDate(DateUtils::mapDate(self::getShowEndDate($show)))
                 ->url($show['link'] ?? null),
             self::getShows($data)
         );

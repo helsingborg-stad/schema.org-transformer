@@ -22,8 +22,8 @@ final class DateUtilsTest extends TestCase
     #[TestWith(['2024-10-01 18:30:25.123'])]
     public function testFormatDateIsIdempotent(?string $input)
     {
-        $date = DateUtils::formatDate($input);
-        $this->assertSame($date, DateUtils::formatDate($date));
+        $date = DateUtils::mapDate($input);
+        $this->assertSame($date, DateUtils::mapDate($date));
     }
 
 
@@ -32,20 +32,20 @@ final class DateUtilsTest extends TestCase
     #[TestWith(['invalid date string', null])]
     public function testFormatDateWithInvalidInput(?string $input, ?string $expected)
     {
-        $this->assertSame($expected, DateUtils::formatDate($input));
+        $this->assertSame($expected, DateUtils::mapDate($input));
     }
 
     #[TestWith(['2024-10-01T06:41:36.653Z', '2024-10-01T06:41:36.653Z'])]
     public function testFormatDateWithUTCZulu(?string $input, ?string $expected)
     {
-        $this->assertSame($expected, DateUtils::formatDate($input));
+        $this->assertSame($expected, DateUtils::mapDate($input));
     }
 
     #[TestWith(['2024-10-01T18:00:00', '2024-10-01T16:00:00.000Z'])]
     #[TestWith(['2024-10-01T18:00:00+02:00', '2024-10-01T16:00:00.000Z'])]
     public function testFormatDateWithISO8601(?string $input, ?string $expected)
     {
-        $this->assertSame($expected, DateUtils::formatDate($input));
+        $this->assertSame($expected, DateUtils::mapDate($input));
     }
 
     #[TestWith(['2024-10-01 18:30', '2024-10-01T16:30:00.000Z'])]
@@ -53,7 +53,7 @@ final class DateUtilsTest extends TestCase
     #[TestWith(['2024-10-01 18:30:25.123', '2024-10-01T16:30:25.123Z'])]
     public function testFormatDateWithSwedishLocalTime(?string $input, ?string $expected)
     {
-        $this->assertSame($expected, DateUtils::formatDate($input));
+        $this->assertSame($expected, DateUtils::mapDate($input));
     }
 
     #[TestWith(['2024-10-01 12:30:00', '2024-10-01T10:30:00+00:00'])]
@@ -61,7 +61,7 @@ final class DateUtilsTest extends TestCase
     {
         $this->assertSame(
             $expected,
-            (new DateTime(DateUtils::formatDate($input)))->format('c')
+            (new DateTime(DateUtils::mapDate($input)))->format('c')
         );
     }
 }
