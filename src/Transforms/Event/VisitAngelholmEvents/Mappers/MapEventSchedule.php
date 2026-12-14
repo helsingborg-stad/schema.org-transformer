@@ -17,14 +17,13 @@ class MapEventSchedule extends AbstractVisitAngelholmEventMapper
 
     public function map(Event $event, array $data): Event
     {
-        // Local times (Y-m-d H:i:s), as the other event transforms produce them.
         $schedules = array_values(
             array_filter(
                 array_map(
-                    fn ($schedule) => $this->tryParseLocalDate($schedule['startDate'] ?? null)
+                    fn ($schedule) => self::mapDate($schedule['startDate'] ?? null)
                         ? Schema::schedule()
-                            ->startDate($this->tryParseLocalDate($schedule['startDate'] ?? null))
-                            ->endDate($this->tryParseLocalDate($schedule['endDate'] ?? null))
+                            ->startDate(self::mapDate($schedule['startDate'] ?? null))
+                            ->endDate(self::mapDate($schedule['endDate'] ?? null))
                             ->description($schedule['description'] ?? null)
                         : null,
                     $data['eventSchedule'] ?? []
@@ -33,11 +32,5 @@ class MapEventSchedule extends AbstractVisitAngelholmEventMapper
         );
         usort($schedules, fn ($schedule1, $schedule2) => $schedule1->getProperty('startDate') <=> $schedule2->getProperty('startDate'));
         return $event->eventSchedule($schedules);
-    }
-
-    private function tryParseLocalDate($date): ?string
-    {
-        $parsed = is_string($date) ? DateTime::createFromFormat('Y-m-d H:i:s', $date) : false;
-        return $parsed ? $parsed->format('Y-m-d H:i:s') : null;
     }
 }

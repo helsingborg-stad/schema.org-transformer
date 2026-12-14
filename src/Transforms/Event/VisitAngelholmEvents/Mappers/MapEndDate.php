@@ -15,8 +15,6 @@ class MapEndDate extends AbstractVisitAngelholmEventMapper
 
     public function map(Event $event, array $data): Event
     {
-        return $event->endDate(
-            MapStartDate::tryParseIsoDate($data['endDate'] ?? null)
-        );
+        return $event->endDate(self::mapDate($data['endDate'] ?? null));
     }
 }
