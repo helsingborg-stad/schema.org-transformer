@@ -27,7 +27,7 @@ class DateUtils
      * @param string $timezone The timezone of the input date string.
      * @return string|null The formatted date string in UTC or null if invalid.
      */
-    public static function mapDate(?string $date, string $timezone = 'Europe/Stockholm'): ?string
+    public static function mapDate(mixed $date, string $timezone = 'Europe/Stockholm'): ?string
     {
         try {
             return (is_string($date) && !empty($date) ?
