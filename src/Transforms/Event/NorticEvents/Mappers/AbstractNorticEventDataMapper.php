@@ -30,7 +30,7 @@ abstract class AbstractNorticEventDataMapper implements NorticEventDataMapperInt
         $startDate = $show['startDate'] ?? null;
         $duration  = $show['playTimeInMinutes'] ?? null;
 
-        if (!is_string($startDate) || !is_numeric($duration) || (int) $duration <= 0) {
+        if (!is_string($startDate) || !is_numeric($duration) || (int) $duration < 0) {
             return null;
         }
 

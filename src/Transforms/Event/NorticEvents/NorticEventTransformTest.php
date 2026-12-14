@@ -26,7 +26,7 @@ final class NorticEventTransformTest extends TestCase
         $this->assertSame('Fuldans', $result[0]['name']);
         $this->assertSame(['Folk dansar och skrålar och har sköj'], $result[0]['description']);
         $this->assertSame('2026-11-27T18:00:00.000Z', $result[0]['startDate']);
-        $this->assertSame('2026-11-27T20:00:00.000Z', $result[0]['endDate']);
+        $this->assertSame('2026-11-29T16:00:00.000Z', $result[0]['endDate']);
         $this->assertSame('Balettakademien', $result[0]['organizer'][0]['name']);
         $this->assertSame('Balettakademiens teater', $result[0]['location'][0]['name']);
         $this->assertCount(4, $result[0]['eventSchedule']);
