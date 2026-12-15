@@ -6,7 +6,6 @@ use SchemaTransformer\IO\V2\HttpReader;
 use SchemaTransformer\Loggers\TerminalLogger;
 use SchemaTransformer\Paginators\WordpressPaginator;
 use SchemaTransformer\Run\Factories\StorageFactory;
-use SchemaTransformer\Run\Factories\WordpressBasicAuth;
 use SchemaTransformer\Storage\TypesenseStorage\TypesenseCollection;
 use SchemaTransformer\Transforms\Event\WPHeadLessEvents\WPHeadlessEventTransform;
 use SchemaTransformer\Webhooks\Webhooks;
@@ -21,14 +20,10 @@ $lockRunner->lock();
 $httpReaderPath = getenv('WP_EVENTS_API_URL');
 $transformer    = new WPHeadlessEventTransform('WPH-');
 $credentials    = getenv('WP_EVENTS_BASIC_AUTH');
-$headers        = [ 'Content-Type' => 'application/json', 'Accept' => 'application/json' ];
-$paginator      = new WordpressPaginator();
-if ($credentials !== false) {
-    $headers['Authorization'] = WordpressBasicAuth::headerValue($credentials);
-    $paginator                = new WordpressPaginator($httpReaderPath);
-}
-$reader  = new HttpReader($httpReaderPath, $transformer, $headers, $paginator, $logger);
-$storage = StorageFactory::create(
+$headers        = [ 'Content-Type' => 'application/json', 'Accept' => 'application/json', 'Authorization' => 'Basic ' . $credentials ];
+$paginator      = new WordpressPaginator($httpReaderPath);
+$reader         = new HttpReader($httpReaderPath, $transformer, $headers, $paginator, $logger);
+$storage        = StorageFactory::create(
     target: $options->getTarget(),
     logger: $logger,
     options: [

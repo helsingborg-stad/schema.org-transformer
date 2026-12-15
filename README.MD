@@ -109,18 +109,6 @@ The `run/*` scripts expect these variables unless noted otherwise:
 - `WP_SPONSOR_DEMAND_PATH`
 - `WP_SPONSOR_OFFER_PATH`
 
-### WordPress events authentication
-
-`WP_EVENTS_BASIC_AUTH` is optional. When set, it must contain the base64 encoding of
-`username:application password` for a WordPress user with the necessary permissions.
-Create the application password in WordPress and store the encoded value as a secret:
-base64 is reversible and provides no protection for the credentials. Do not include
-the `Basic ` prefix in the value.
-
-Authenticated requests require an HTTPS `WP_EVENTS_API_URL`. Pagination links must
-remain on the same origin (scheme, host, and port), so credentials are not sent to
-another server. Leave `WP_EVENTS_BASIC_AUTH` unset to use unauthenticated requests.
-
 ### Visit Ängelholm events
 
 `VISIT_ANGELHOLM_EVENTS_API_URL` points at the Visit Ängelholm events API, for example
