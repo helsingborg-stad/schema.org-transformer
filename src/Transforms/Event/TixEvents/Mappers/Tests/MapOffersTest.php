@@ -69,8 +69,8 @@ final class MapOffersTest extends TestCase
                     Schema::offer()
                         ->url('https://example.com/se/tickets/1234')
                         ->mainEntityOfPage('https://example.com/se/tickets/1234')
-                        ->availabilityStarts('2025-09-03T10:00:00.000Z')
-                        ->availabilityEnds('2025-09-27T20:00:00.000Z')
+                        ->availabilityStarts('2025-09-03T10:00:00Z')
+                        ->availabilityEnds('2025-09-27T20:00:00Z')
                         ->priceSpecification([
                             Schema::priceSpecification()
                                 ->name('Ordinarie')
@@ -137,8 +137,8 @@ final class MapOffersTest extends TestCase
                     Schema::offer()
                         ->url('https://example.com/se/tickets/12345')
                         ->mainEntityOfPage('https://example.com/se/tickets/12345')
-                        ->availabilityStarts('2025-09-03T10:00:00.000Z')
-                        ->availabilityEnds('2025-09-27T21:00:00.000Z')
+                        ->availabilityStarts('2025-09-03T10:00:00Z')
+                        ->availabilityEnds('2025-09-27T21:00:00Z')
                         ->priceSpecification([
                             Schema::priceSpecification()
                                 ->name('Ordinarie')
@@ -347,8 +347,8 @@ final class MapOffersTest extends TestCase
                     Schema::offer()
                         ->url('https://example.com/se/tickets/1234')
                         ->mainEntityOfPage('https://example.com/se/tickets/1234')
-                        ->availabilityStarts('2025-09-03T10:00:00.000Z')
-                        ->availabilityEnds('2025-09-27T20:00:00.000Z')
+                        ->availabilityStarts('2025-09-03T10:00:00Z')
+                        ->availabilityEnds('2025-09-27T20:00:00Z')
                         ->priceSpecification([
                             Schema::priceSpecification()
                                 ->name('Ordinarie')
@@ -445,8 +445,8 @@ final class MapOffersTest extends TestCase
                     Schema::offer()
                         ->url('https://tickets.se/se/tickets/1234')
                         ->mainEntityOfPage('https://tickets.se/se/tickets/1234')
-                        ->availabilityStarts('2025-09-03T10:00:00.000Z')
-                        ->availabilityEnds('2025-09-27T20:00:00.000Z')
+                        ->availabilityStarts('2025-09-03T10:00:00Z')
+                        ->availabilityEnds('2025-09-27T20:00:00Z')
                         ->priceSpecification([
                             Schema::priceSpecification()
                                 ->name('Ordinarie')

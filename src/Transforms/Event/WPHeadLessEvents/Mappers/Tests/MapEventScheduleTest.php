@@ -35,8 +35,8 @@ final class MapEventScheduleTest extends TestCase
             }',
             Schema::event()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2025-10-01T10:00:00.000Z')
-                    ->endDate('2025-10-01T13:00:00.000Z')
+                    ->startDate('2025-10-01T10:00:00Z')
+                    ->endDate('2025-10-01T13:00:00Z')
             ])
         );
     }
@@ -70,23 +70,23 @@ final class MapEventScheduleTest extends TestCase
             }',
             Schema::event()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2025-10-01T10:00:00.000Z')
-                    ->endDate('2025-10-01T13:00:00.000Z'),
+                    ->startDate('2025-10-01T10:00:00Z')
+                    ->endDate('2025-10-01T13:00:00Z'),
                 Schema::schedule()
-                    ->startDate('2025-10-02T10:00:00.000Z')
-                    ->endDate('2025-10-02T13:00:00.000Z'),
+                    ->startDate('2025-10-02T10:00:00Z')
+                    ->endDate('2025-10-02T13:00:00Z'),
                 Schema::schedule()
-                    ->startDate('2025-10-15T10:00:00.000Z')
-                    ->endDate('2025-10-15T13:00:00.000Z'),
+                    ->startDate('2025-10-15T10:00:00Z')
+                    ->endDate('2025-10-15T13:00:00Z'),
                 Schema::schedule()
-                    ->startDate('2025-10-16T10:00:00.000Z')
-                    ->endDate('2025-10-16T13:00:00.000Z'),
+                    ->startDate('2025-10-16T10:00:00Z')
+                    ->endDate('2025-10-16T13:00:00Z'),
                 Schema::schedule()
-                    ->startDate('2025-10-29T11:00:00.000Z')
-                    ->endDate('2025-10-29T14:00:00.000Z'),
+                    ->startDate('2025-10-29T11:00:00Z')
+                    ->endDate('2025-10-29T14:00:00Z'),
                 Schema::schedule()
-                    ->startDate('2025-10-30T11:00:00.000Z')
-                    ->endDate('2025-10-30T14:00:00.000Z')
+                    ->startDate('2025-10-30T11:00:00Z')
+                    ->endDate('2025-10-30T14:00:00Z')
             ])
         );
     }

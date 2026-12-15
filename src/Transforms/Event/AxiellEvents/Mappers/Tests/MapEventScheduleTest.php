@@ -25,8 +25,8 @@ final class MapEventScheduleTest extends TestCase
             }',
             Schema::event()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2024-09-01T19:00:00.000Z')
-                    ->endDate('2024-09-01T21:00:00.000Z')
+                    ->startDate('2024-09-01T19:00:00Z')
+                    ->endDate('2024-09-01T21:00:00Z')
             ])
         );
     }

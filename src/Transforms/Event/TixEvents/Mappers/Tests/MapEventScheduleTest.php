@@ -53,12 +53,12 @@ final class MapEventScheduleTest extends TestCase
                 ->eventSchedule([
                     Schema::schedule()
                         ->identifier('tix_123_1')
-                        ->startDate('2024-10-01T16:00:00.000Z')
-                        ->endDate('2024-10-01T18:00:00.000Z'),
+                        ->startDate('2024-10-01T16:00:00Z')
+                        ->endDate('2024-10-01T18:00:00Z'),
                     Schema::schedule()
                         ->identifier('tix_123_10')
-                        ->startDate('2024-10-15T16:00:00.000Z')
-                        ->endDate('2024-10-15T18:00:00.000Z')
+                        ->startDate('2024-10-15T16:00:00Z')
+                        ->endDate('2024-10-15T18:00:00Z')
                 ])
         );
     }

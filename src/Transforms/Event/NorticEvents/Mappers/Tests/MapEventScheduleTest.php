@@ -25,8 +25,8 @@ final class MapEventScheduleTest extends TestCase
                     "link":"https://example.com/show/1"}]}',
             Schema::event()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2026-11-27T18:00:00.000Z')
-                    ->endDate('2026-11-27T19:00:00.000Z')
+                    ->startDate('2026-11-27T18:00:00Z')
+                    ->endDate('2026-11-27T19:00:00Z')
                     ->url('https://example.com/show/1')
             ])
         );

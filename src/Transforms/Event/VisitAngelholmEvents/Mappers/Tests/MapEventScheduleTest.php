@@ -24,8 +24,8 @@ final class MapEventScheduleTest extends TestCase
                 {"@type": "Schedule", "startDate": null}
             ]}',
             Schema::event()->eventSchedule([
-                Schema::schedule()->startDate('2026-12-13T17:00:00.000Z')->endDate('2026-12-13T18:30:00.000Z')->description('Premiär'),
-                Schema::schedule()->startDate('2026-12-20T17:00:00.000Z')->endDate(null)->description(null),
+                Schema::schedule()->startDate('2026-12-13T17:00:00Z')->endDate('2026-12-13T18:30:00Z')->description('Premiär'),
+                Schema::schedule()->startDate('2026-12-20T17:00:00Z')->endDate(null)->description(null),
             ])
         );
     }

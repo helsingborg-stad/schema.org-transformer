@@ -10,7 +10,7 @@ use DateTimeZone;
 class DateUtils
 {
     /**
-     * Formats a date object into UTC with milliseconds.
+     * Formats a date object into ISO 8601/UTC/RFC3339 with second resolution.
      *
      * @param DateTime $date The input date string.
      * @return string|null The formatted date string in UTC (Zulu time).
@@ -18,7 +18,8 @@ class DateUtils
 
     public static function format(DateTime $date): string
     {
-        return $date->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s.v\Z');
+        return $date->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z');
+        // return $date->setTimezone(new DateTimeZone('UTC'))->format(DateTime::RFC3339);
     }
 
     /**

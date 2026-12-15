@@ -19,7 +19,7 @@ final class MapEndDateTest extends TestCase
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapEndDate(),
             '{"shows":[{"startDate":"2026-11-27 19:00", "playTimeInMinutes":60},{"startDate":"2026-11-29 15:00", "playTimeInMinutes":60}]}',
-            Schema::event()->endDate('2026-11-29T15:00:00.000Z')
+            Schema::event()->endDate('2026-11-29T15:00:00Z')
         );
     }
 
