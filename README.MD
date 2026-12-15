@@ -159,7 +159,9 @@ php run/Event.php
 `run/Event.php` requires HTTP Basic authentication to access the events API. Set
 `WP_EVENTS_BASIC_AUTH` to the Base64-encoded `username:password` value; the script adds
 the `Basic` authorization scheme to the request. Do not include the `Basic ` prefix in
-the environment variable.
+the environment variable. `WP_EVENTS_API_URL` must use HTTPS. Pagination links must use
+the same HTTPS host and port as that URL; an invalid or different-origin link aborts the
+run rather than sending credentials to another origin.
 
 To write the transformed documents to Typesense, pass the target explicitly:
 

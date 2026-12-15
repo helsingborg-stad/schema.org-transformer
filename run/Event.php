@@ -4,6 +4,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 
 use SchemaTransformer\IO\V2\HttpReader;
 use SchemaTransformer\Loggers\TerminalLogger;
+use SchemaTransformer\Paginators\SameOriginPaginator;
 use SchemaTransformer\Paginators\WordpressPaginator;
 use SchemaTransformer\Run\Factories\StorageFactory;
 use SchemaTransformer\Storage\TypesenseStorage\TypesenseCollection;
@@ -21,7 +22,7 @@ $httpReaderPath = getenv('WP_EVENTS_API_URL');
 $transformer    = new WPHeadlessEventTransform('WPH-');
 $credentials    = getenv('WP_EVENTS_BASIC_AUTH');
 $headers        = [ 'Content-Type' => 'application/json', 'Accept' => 'application/json', 'Authorization' => 'Basic ' . $credentials ];
-$paginator      = new WordpressPaginator($httpReaderPath);
+$paginator      = new SameOriginPaginator($httpReaderPath, new WordpressPaginator());
 $reader         = new HttpReader($httpReaderPath, $transformer, $headers, $paginator, $logger);
 $storage        = StorageFactory::create(
     target: $options->getTarget(),
