@@ -96,6 +96,7 @@ The `run/*` scripts expect these variables unless noted otherwise:
 ### Pipeline-specific source configuration
 
 - `WP_EVENTS_API_URL`
+- `WP_EVENTS_BASIC_AUTH` (required by `run/Event.php`; Base64-encoded `username:password` for HTTP Basic authentication, without the `Basic ` prefix)
 - `WP_LEGACY_EVENTS_API_URL`
 - `AXIELL_EVENTS_URL`
 - `TIX_EVENTS_API_URL`
@@ -150,9 +151,15 @@ export TYPESENSE_PORT=8108
 export TYPESENSE_PROTOCOL=http
 export TYPESENSE_API_KEY=xyz
 export WP_EVENTS_API_URL='https://example.test/wp-json/wp/v2/event?per_page=100'
+export WP_EVENTS_BASIC_AUTH='BASE64_ENCODED_USERNAME_AND_PASSWORD'
 
 php run/Event.php
 ```
+
+`run/Event.php` requires HTTP Basic authentication to access the events API. Set
+`WP_EVENTS_BASIC_AUTH` to the Base64-encoded `username:password` value; the script adds
+the `Basic` authorization scheme to the request. Do not include the `Basic ` prefix in
+the environment variable.
 
 To write the transformed documents to Typesense, pass the target explicitly:
 
