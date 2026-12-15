@@ -7,6 +7,7 @@ namespace SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents
 use Exception;
 use TypeError;
 use DateTime;
+use DateTimeZone;
 use Municipio\Schema\EducationEvent;
 use Municipio\Schema\Schema;
 
@@ -17,15 +18,15 @@ class MapEventSchedule extends AbstractWPInternalOfferingEducationalEventMapper
         return array_merge(
             array_map(
                 fn($occasionData) => $cb(
-                    self::tryParseDateTime($occasionData['date'] ?? '', $occasionData['startTime'] ?? '')?->format('Y-m-d H:i:s'),
-                    self::tryParseDateTime($occasionData['date'] ?? '', $occasionData['endTime'] ?? '')?->format('Y-m-d H:i:s'),
+                    self::tryMapDateTime($occasionData['date'] ?? null, $occasionData['startTime'] ?? '00:00:00'),
+                    self::tryMapDateTime($occasionData['date'] ?? null, $occasionData['endTime'] ?? '00:00:00'),
                     $occasionData['description'] ?? ''
                 ),
                 $data['acf']['occasions'] ?? []
             ),
             array_map(
                 fn($deadlineData) => $cb(
-                    self::tryParseDate($deadlineData['date'] ?? '')?->format('Y-m-d'),
+                    self::tryMapDate($deadlineData['date'] ?? ''),
                     null,
                     $deadlineData['deadlineLabel'] ?? 'Sista ansökningsdag'
                 ),
@@ -57,23 +58,39 @@ class MapEventSchedule extends AbstractWPInternalOfferingEducationalEventMapper
     }
 
 
-    public static function tryParseDate(mixed $date): ?DateTime
+    public static function tryMapDate(mixed $date): ?string
     {
-        return (self::parseDate($date, 'Y-m-d') ?? self::parseDate($date, 'Ymd'))
-            ?->setTime(0, 0, 0);
+        return self::tryFormatDate(
+            self::tryParseDate($date, 'Y-m-d')?->setTime(0, 0, 0, 0)
+            ?? self::tryParseDate($date, 'Ymd')?->setTime(0, 0, 0, 0)
+            ?? null
+        );
     }
 
-    public static function tryParseDateTime(string $date, string $time): ?DateTime
+    public static function tryMapDateTime(?string $date, ?string $time): ?string
     {
-        return self::parseDate($date . ' ' . $time, 'Y-m-d H:i')
-            ?? self::parseDate($date . ' ' . $time, 'Ymd H:i')
-            ?? null;
+        return !(empty($date) || empty($time))
+            ? self::tryFormatDate(
+                self::tryParseDate($date . ' ' . $time, 'Y-m-d H:i')
+                ?? self::tryParseDate($date . ' ' . $time, 'Ymd H:i')
+                ?? null
+            )
+            : null;
     }
 
-    private static function parseDate(mixed /* but string */ $date, string $format): ?DateTime
+    public static function tryFormatDate(?DateTime $date): string|null
+    {
+        return $date !== null
+            ? $date->setTimezone(new DateTimeZone('UTC'))->format('Y-m-d\TH:i:s\Z')
+            : null;
+
+        // return $date !== null ? $date->format("Y-m-d\TH:i:s\Z") : null;
+    }
+
+    private static function tryParseDate(mixed /* but string */ $date, string $format): ?DateTime
     {
         try {
-            $parsed = DateTime::createFromFormat($format, $date);
+            $parsed = DateTime::createFromFormat($format, $date, new DateTimeZone('Europe/Stockholm'));
             if (!$parsed) {
                 return null;
             }

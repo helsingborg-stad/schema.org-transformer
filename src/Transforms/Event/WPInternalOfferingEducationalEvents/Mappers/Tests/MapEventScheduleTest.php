@@ -45,23 +45,23 @@ final class MapEventScheduleTest extends TestCase
             }',
             Schema::educationEvent()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2027-02-10')
+                    ->startDate('2027-02-09T23:00:00Z')
                     ->endDate(null)
                     ->description('Deadline 1'),
                 Schema::schedule()
-                    ->startDate('2027-02-10 08:15:00')
-                    ->endDate('2027-02-10 11:45:00')
+                    ->startDate('2027-02-10T07:15:00Z')
+                    ->endDate('2027-02-10T10:45:00Z')
                     ->description('Morning'),
                 Schema::schedule()
-                    ->startDate('2027-03-11')
+                    ->startDate('2027-03-10T23:00:00Z')
                     ->endDate(null)
                     ->description('Deadline 2'),
                 Schema::schedule()
-                    ->startDate('2027-03-11 20:15:00')
-                    ->endDate('2027-03-11 20:30:00')
+                    ->startDate('2027-03-11T19:15:00Z')
+                    ->endDate('2027-03-11T19:30:00Z')
                     ->description('Evening'),
                 Schema::schedule()
-                    ->startDate('2028-03-15')
+                    ->startDate('2028-03-14T23:00:00Z')
                     ->endDate(null)
                     ->description('Deadline 3'),
             ])
@@ -81,12 +81,12 @@ final class MapEventScheduleTest extends TestCase
                     ]}}',
             Schema::educationEvent()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2027-02-10 08:15:00')
-                    ->endDate('2027-02-10 11:45:00')
+                    ->startDate('2027-02-10T07:15:00Z')
+                    ->endDate('2027-02-10T10:45:00Z')
                     ->description('Morning'),
                 Schema::schedule()
-                    ->startDate('2027-03-11 20:15:00')
-                    ->endDate('2027-03-11 20:30:00')
+                    ->startDate('2027-03-11T19:15:00Z')
+                    ->endDate('2027-03-11T19:30:00Z')
                     ->description('Evening'),
             ])
         );
@@ -107,15 +107,15 @@ final class MapEventScheduleTest extends TestCase
                     ]}}',
             Schema::educationEvent()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2027-02-10')
+                    ->startDate('2027-02-09T23:00:00Z')
                     ->endDate(null)
                     ->description('Deadline 1'),
                 Schema::schedule()
-                    ->startDate('2027-03-11')
+                    ->startDate('2027-03-10T23:00:00Z')
                     ->endDate(null)
                     ->description('Deadline 2'),
                 Schema::schedule()
-                    ->startDate('2028-03-15')
+                    ->startDate('2028-03-14T23:00:00Z')
                     ->endDate(null)
                     ->description('Deadline 3'),
             ])

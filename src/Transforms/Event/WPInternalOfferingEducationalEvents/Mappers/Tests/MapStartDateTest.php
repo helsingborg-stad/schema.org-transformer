@@ -41,7 +41,7 @@ final class MapStartDateTest extends TestCase
                     ]
                 }
             }',
-            Schema::educationEvent()->startDate('2027-02-10 08:15:00')
+            Schema::educationEvent()->startDate('2027-02-10T07:15:00Z')
         );
     }
 }

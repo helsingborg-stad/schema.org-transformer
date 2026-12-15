@@ -41,7 +41,7 @@ final class MapEndDateTest extends TestCase
                     ]
                 }
             }',
-            Schema::educationEvent()->endDate('2028-03-15')
+            Schema::educationEvent()->endDate('2028-03-14T23:00:00Z')
         );
     }
 }

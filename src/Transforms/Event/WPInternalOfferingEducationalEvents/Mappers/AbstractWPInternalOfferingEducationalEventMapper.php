@@ -7,6 +7,7 @@ namespace SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents
 use Municipio\Schema\EducationEvent;
 use SchemaTransformer\Transforms\TransformBase;
 use LogicException;
+use DateTime;
 
 abstract class AbstractWPInternalOfferingEducationalEventMapper implements WPInternalOfferingEducationalEventMapperInterface
 {
@@ -36,5 +37,10 @@ abstract class AbstractWPInternalOfferingEducationalEventMapper implements WPInt
     protected static function assumeArray(mixed $value): array
     {
         return is_array($value) ? $value : [];
+    }
+
+    protected static function formatDate(?DateTime $date): string|null
+    {
+        return $date !== null ? $date->format("Y-m-d\TH:i:s") : null;
     }
 }

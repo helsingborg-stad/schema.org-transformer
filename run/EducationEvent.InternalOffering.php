@@ -24,7 +24,7 @@ $storage        = StorageFactory::create(
     target: $options->getTarget(),
     logger: $logger,
     options: [
-        'collection'            => TypesenseCollection::Event,
+        'collection'            => TypesenseCollection::EducationalEventTest,
         'collectionClearFilter' => ['filter_by' => 'x-created-by:=municipio://schema.org-transformer/wp-internal-offering-educational-events'],
     ],
 );
