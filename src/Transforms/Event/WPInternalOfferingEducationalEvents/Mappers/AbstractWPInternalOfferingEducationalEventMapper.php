@@ -10,6 +10,7 @@ use LogicException;
 use DateTime;
 use DateTimeZone;
 use TypeError;
+use Exception;
 
 abstract class AbstractWPInternalOfferingEducationalEventMapper implements WPInternalOfferingEducationalEventMapperInterface
 {
@@ -93,5 +94,15 @@ abstract class AbstractWPInternalOfferingEducationalEventMapper implements WPInt
         } catch (Exception | TypeError $e) {
             return null;
         }
+    }
+
+    protected static function isOnDemand(array $data): bool
+    {
+        return self::assumeString($data['acf']['offeringType']['slug'] ?? null) === 'on-demand';
+    }
+
+    protected static function isScheduled(array $data): bool
+    {
+        return self::assumeString($data['acf']['offeringType']['slug'] ?? null) === 'sheduled';
     }
 }

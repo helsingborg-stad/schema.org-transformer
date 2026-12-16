@@ -11,7 +11,10 @@ class MapStartDate extends AbstractWPInternalOfferingEducationalEventMapper
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         return $educationEvent->startDate(
-            self::tryMapDate($data['availableFrom'] ?? null)
+            (self::isOnDemand($data)
+                ? self::tryMapDate(self::assumeString($data['acf']['runsFrom'] ?? null))
+                : null
+            )
             ?? self::tryMapStartDateFromEventSchedule($data)
         );
     }

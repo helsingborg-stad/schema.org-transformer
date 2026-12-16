@@ -23,24 +23,30 @@ final class MapStartDateTest extends TestCase
         );
     }
 
-    #[TestDox('educationEvent::startDate(<availableFrom>) when availableFrom is provided')]
+    #[TestDox('educationEvent::startDate(<runsFrom>) when on-demand')]
     public function testWithAvailableFrom(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapStartDate(),
-            '{"availableFrom":"20270305"}',
+            '{
+                "acf":{
+                    "offeringType":{"slug":"on-demand"},
+                    "runsFrom": "20270305"
+                }
+            }',
             Schema::educationEvent()->startDate('2027-03-04T23:00:00Z')
         );
     }
 
-    #[TestDox('educationEvent::startDate(<availableFrom>) even when schedule exists')]
-    public function testAvailableFromIsPreferredOverSchedule(): void
+    #[TestDox('educationEvent::startDate(<runsFrom>) when on-demand even with occasions')]
+    public function testRunsFromEvenWithOccasions(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapStartDate(),
             '{
-                "availableFrom":"20270305",
                 "acf":{
+                    "runsFrom":"20270305",
+                    "offeringType":{"slug":"on-demand"},
                     "occasions":[
                         {"date":"2027-01-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
                         {"date":"2027-02-10","startTime":"08:15","endTime":"11:45","description":"Morning"}
@@ -51,7 +57,7 @@ final class MapStartDateTest extends TestCase
         );
     }
 
-    #[TestDox('educationEvent::startDate(<start date of the first schedule>) when availableFrom is not provided')]
+    #[TestDox('educationEvent::startDate(<start date of the first schedule>) when scheduled')]
     public function testWithSchedule(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
@@ -59,6 +65,8 @@ final class MapStartDateTest extends TestCase
             '{
                 "acf":{
                     "offeringType":{"slug":"sheduled"},
+                    "runsFrom":"20210101",
+                    "bookableFrom":"20210101",
                     "occasions":[
                         {"date":"2027-03-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
                         {"date":"2027-02-10","startTime":"08:15","endTime":"11:45","description":"Morning"}

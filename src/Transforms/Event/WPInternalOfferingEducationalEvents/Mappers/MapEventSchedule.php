@@ -15,21 +15,19 @@ class MapEventSchedule extends AbstractWPInternalOfferingEducationalEventMapper
 {
     public static function discover(array $data, callable $cb): array
     {
-        if (self::assumeString($data['acf']['offeringType']['slug'] ?? null) !== 'sheduled') {
-            return [];
-        }
-        return array_values(
-            array_filter(
-                array_map(
-                    fn($occasionData) => $cb(
-                        self::tryMapDateTime($occasionData['date'] ?? null, $occasionData['startTime'] ?? '00:00:00'),
-                        self::tryMapDateTime($occasionData['date'] ?? null, $occasionData['endTime'] ?? '00:00:00'),
-                        $occasionData['description'] ?? ''
-                    ),
-                    $data['acf']['occasions'] ?? []
+        return self::isScheduled($data)
+            ? array_values(
+                array_filter(
+                    array_map(
+                        fn($occasionData) => $cb(
+                            self::tryMapDateTime($occasionData['date'] ?? null, $occasionData['startTime'] ?? '00:00:00'),
+                            self::tryMapDateTime($occasionData['date'] ?? null, $occasionData['endTime'] ?? '00:00:00'),
+                            $occasionData['description'] ?? ''
+                        ),
+                        $data['acf']['occasions'] ?? []
+                    )
                 )
-            )
-        );
+            ) : [];
     }
 
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
