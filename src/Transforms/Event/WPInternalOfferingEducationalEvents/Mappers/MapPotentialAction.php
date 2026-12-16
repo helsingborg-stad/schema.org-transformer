@@ -21,7 +21,11 @@ class MapPotentialAction extends AbstractWPInternalOfferingEducationalEventMappe
                     ),
                     $this->tryCreateAction(
                         'RegisterAction',
-                        self::assumeString($data['acf']['registrationUrl'] ?? null),
+                        match (self::assumeString($data['acf']['registrationMethod'] ?? '')) {
+                            'link' => self::assumeString($data['acf']['registrationUrl'] ?? null),
+                            'mail' => self::tryMakeMailToLink(self::assumeString($data['acf']['registrationEmail'] ?? null)),
+                            default => null,
+                        },
                         self::assumeString($data['acf']['registrationInfo'] ?? null)
                     )
                     ]
@@ -29,6 +33,12 @@ class MapPotentialAction extends AbstractWPInternalOfferingEducationalEventMappe
             )
         );
     }
+
+    private static function tryMakeMailToLink(?string $email): ?string
+    {
+        return $email ? "mailto:$email" : null;
+    }
+
     private function tryCreateAction(string $type, ?string $url, ?string $description = null)
     {
         return $url ?
