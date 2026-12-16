@@ -9,44 +9,23 @@ use Municipio\Schema\Schema;
 
 class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
 {
-    public const DEFAULT_REGISTRATION_DEADLINE_INFO = 'Sista anmälningsdag';
-
-    public const PRICE_UNIT_LABELS = [
-        'per_occassion' => 'per tillfälle'
-    ];
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         return $educationEvent->offers(
-            array_values(
-                array_merge(
-                    self::mapPriceListOffers($data),
-                    self::mapRegistrationDeadlineOffers($data)
-                )
-            )
+            self::mapOffers($data)
         );
     }
 
-    private static function mapRegistrationDeadlineOffers(array $data): array
+    public static function mapOffers(array $data): array // Offer[]
     {
-        return array_values(
-            array_filter(
-                array_map(
-                    fn($deadline) => is_array($deadline) && !empty($deadline['date'] ?? null)
-                        ? Schema::offer()
-                            ->name(self::assumeString($deadline['deadlineLabel'] ?? null))
-                            ->description(
-                                self::coalesce(self::assumeString($data['acf']['registrationDeadlineInfo'] ?? null), self::DEFAULT_REGISTRATION_DEADLINE_INFO)
-                            )
-                            ->url(self::assumeString($data['acf']['registrationUrl'] ?? null))
-                            ->availabilityEnds(self::tryMapDate($deadline['date'] ?? null))
-                            : null,
-                    self::assumeArray($data['acf']['registrationDeadlines'] ?? [])
-                )
-            )
-        );
+        $priceInfo = self::assumeString($data['acf']['priceInfo'] ?? null);
+        return $priceInfo ? [Schema::offer()
+            ->name($priceInfo)
+            ->priceSpecification(self::mapPriceSpecifications($data))
+        ] : [];
     }
 
-    private static function mapPriceListOffers(array $data): array
+    public static function mapPriceSpecifications(array $data): array
     {
         if (self::assumeBool($data['acf']['isFree'] ?? null)) {
             return [];
@@ -55,26 +34,15 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
             array_filter(
                 array_map(
                     fn($price) => is_array($price) && is_numeric($price['price'] ?? null)
-                        ? Schema::offer()
-                            ->priceSpecification(
-                                Schema::priceSpecification()
-                                    ->name(self::assumeString($price['priceLabel'] ?? null))
-                                    ->price($price['price'])
-                                    ->priceCurrency('SEK')
-                                    ->description(self::tryMapPriceUnit($price['unit'] ?? null))
-                            )
+                        ? Schema::priceSpecification()
                             ->name(self::assumeString($price['priceLabel'] ?? null))
-                            ->description(self::assumeString($data['acf']['priceInfo'] ?? null))
-                            ->url(self::assumeString($data['acf']['registrationUrl'] ?? null))
+                            ->price($price['price'])
+                            ->priceCurrency('SEK')
+                            ->description(self::assumeString($price['unitLabel'] ?? null))
                         : null,
-                    self::assumeArray($data['acf']['pricesList'] ?? [])
+                    self::assumeArray($data['acf']['prices'] ?? [])
                 )
             )
         );
-    }
-
-    private static function tryMapPriceUnit(?string $unit): ?string
-    {
-        return self::PRICE_UNIT_LABELS[$unit] ?? null;
     }
 }
