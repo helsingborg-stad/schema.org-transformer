@@ -37,9 +37,9 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
                             ->description(
                                 self::coalesce(self::assumeString($data['acf']['registrationDeadlineInfo'] ?? null), self::DEFAULT_REGISTRATION_DEADLINE_INFO)
                             )
-                                ->url(self::assumeString($data['acf']['registrationUrl'] ?? null))
-                                ->availabilityEnds(self::tryMapDate($deadline['date'] ?? null))
-                                : null,
+                            ->url(self::assumeString($data['acf']['registrationUrl'] ?? null))
+                            ->availabilityEnds(self::tryMapDate($deadline['date'] ?? null))
+                            : null,
                     self::assumeArray($data['acf']['registrationDeadlines'] ?? [])
                 )
             )
@@ -48,6 +48,9 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
 
     private static function mapPriceListOffers(array $data): array
     {
+        if (self::assumeBool($data['acf']['isFree'] ?? null)) {
+            return [];
+        }
         return array_values(
             array_filter(
                 array_map(

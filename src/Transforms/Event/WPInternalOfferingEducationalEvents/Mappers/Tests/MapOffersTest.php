@@ -43,6 +43,25 @@ final class MapOffersTest extends TestCase
         );
     }
 
+    #[TestDox('educationEvent::offers([...]) are mapped from price details and registration URL to an offer')]
+    public function testSkipsFreePriceOffer(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapOffers(),
+            '{
+                "acf":{
+                    "isFree":true,
+                    "registrationUrl":"https://register.example/",
+                    "pricesList":[{
+                        "priceLabel":"Student",
+                        "price":20,
+                        "unit":"per_occassion"
+                    }],
+                    "priceInfo":"Per participant"}}',
+            Schema::educationEvent()->offers([])
+        );
+    }
+
     public function testMapsRegistrationDeadlineOffer(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
