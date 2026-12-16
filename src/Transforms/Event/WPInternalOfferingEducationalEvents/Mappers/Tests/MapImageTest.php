@@ -13,13 +13,38 @@ use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappe
 #[CoversClass(MapImage::class)]
 final class MapImageTest extends TestCase
 {
-    #[TestDox('educationEvent::image([]) is always empty')]
+    #[TestDox('educationEvent::image([]) is taken from _embedded.acf:attachment')]
     public function testMapsEmptyImage(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapImage(),
-            '{}',
-            Schema::educationEvent()->image([])
+            '{
+                "_embedded": {
+                    "acf:attachment": [{
+                        "media_type": "image",
+                        "link": "https://example.com/image.jpg",
+                        "alt_text": "An example image"
+                    }, {
+                        "media_type": "document",
+                        "link": "https://example.com/document.pdf",
+                        "alt_text": "An example document"
+                    }, {
+                        "media_type": "image",
+                        "link": "https://example.com/another-image.jpg",
+                        "alt_text": "Another example image"
+                    }]
+                }
+            }',
+            Schema::educationEvent()->image([
+                Schema::imageObject()
+                    ->url('https://example.com/image.jpg')
+                    ->caption('An example image')
+                    ->description('An example image'),
+                Schema::imageObject()
+                    ->url('https://example.com/another-image.jpg')
+                    ->caption('Another example image')
+                    ->description('Another example image')
+            ])
         );
     }
 }
