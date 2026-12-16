@@ -14,7 +14,7 @@ use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappe
 final class MapImageTest extends TestCase
 {
     #[TestDox('educationEvent::image([]) is taken from _embedded.acf:attachment')]
-    public function testMapsEmptyImage(): void
+    public function testItWorks(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapImage(),
