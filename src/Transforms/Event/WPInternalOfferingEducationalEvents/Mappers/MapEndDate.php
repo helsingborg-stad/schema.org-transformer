@@ -11,7 +11,10 @@ class MapEndDate extends AbstractWPInternalOfferingEducationalEventMapper
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         return $educationEvent->endDate(
-            self::tryMapDate($data['availableUntil'] ?? null)
+            (self::isOnDemand($data)
+                ? self::tryMapDate($data['acf']['runsUntil'] ?? null)
+                : null
+            )
             ?? self::tryMapEndDateFromEventSchedule($data)
         );
     }
