@@ -34,6 +34,21 @@ final class MapOffersTest extends TestCase
         );
     }
 
+    public function testMapsRegistrationDeadlineOffer(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapOffers(),
+            '{"acf":{"registrationUrl":"https://register.example/","registrationDeadlines":[{"deadlineLabel":"Early bird","date":"2024-06-30"}],"registrationDeadlineInfo":"Register early"}}',
+            Schema::educationEvent()->offers([
+                Schema::offer()
+                    ->name('Early bird')
+                    ->url('https://register.example/')
+                    ->description('Register early')
+                    ->availabilityEnds('2024-06-29T22:00:00Z')
+            ])
+        );
+    }
+
     #[TestDox('educationEvent::offers([]) creates empty registration offers when no price is supplied')]
     public function testRegistrationOfferWithoutPrice(): void
     {
