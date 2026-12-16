@@ -34,7 +34,7 @@ final class MapPotentialActionTest extends TestCase
             '{
                 "acf":{
                     "onlineAttendenceUrl": "https://join.example/",
-                    "registrationMethod": "mail",
+                    "registrationMethod": "email",
                     "registrationEmail": "user@example.com"}}',
             Schema::educationEvent()->potentialAction([
                 Schema::action()->type('JoinAction')->url('https://join.example/'),
@@ -70,9 +70,8 @@ final class MapPotentialActionTest extends TestCase
             new MapPotentialAction(),
             '{
                 "acf":{
-                    "registrationMethod": "mail",
+                    "registrationMethod": "email",
                     "registrationEmail": "user@example.com",
-                    "registrationLink": "https://IGNORED.register.example/",
                     "registrationInfo": "Register with your principal."
                 }}',
             Schema::educationEvent()->potentialAction([

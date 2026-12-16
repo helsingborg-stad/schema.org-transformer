@@ -23,7 +23,7 @@ class MapPotentialAction extends AbstractWPInternalOfferingEducationalEventMappe
                         'RegisterAction',
                         match (self::assumeString($data['acf']['registrationMethod'] ?? '')) {
                             'link' => self::assumeString($data['acf']['registrationUrl'] ?? null),
-                            'mail' => self::tryMakeMailToLink(self::assumeString($data['acf']['registrationEmail'] ?? null)),
+                            'email' => self::tryMakeMailToLink(self::assumeString($data['acf']['registrationEmail'] ?? null)),
                             default => null,
                         },
                         self::assumeString($data['acf']['registrationInfo'] ?? null)
