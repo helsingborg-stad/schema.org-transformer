@@ -41,6 +41,7 @@ final class MapEndDateTest extends TestCase
             '{
                 "availableUntil":"20270305",
                 "acf":{
+                    "offeringType":{"slug":"sheduled"},
                     "occasions":[
                         {"date":"2027-01-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
                         {"date":"2027-02-10","startTime":"08:15","endTime":"11:45","description":"Morning"}
@@ -58,6 +59,7 @@ final class MapEndDateTest extends TestCase
             new MapEndDate(),
             '{
                 "acf":{
+                    "offeringType":{"slug":"sheduled"},
                     "occasions":[
                         {"date":"2027-03-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
                         {"date":"2027-02-10","startTime":"08:15","endTime":"11:45","description":"Morning"}

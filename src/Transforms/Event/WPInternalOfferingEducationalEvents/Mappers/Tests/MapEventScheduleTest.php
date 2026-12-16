@@ -23,13 +23,14 @@ final class MapEventScheduleTest extends TestCase
         );
     }
 
-    #[TestDox('educationEvent::eventSchedule(<sorted and filtered occasions>) from acf["occasions"]')]
+    #[TestDox('educationEvent::eventSchedule(<sorted and filtered occasions>) from acf["occasions"] when scheduled')]
     public function testMapOccasions(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapEventSchedule(),
             '{
                 "acf":{
+                    "offeringType":{"slug":"sheduled"},
                     "occasions":[
                         {"date":"2027-03-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
                         {},
@@ -45,6 +46,23 @@ final class MapEventScheduleTest extends TestCase
                     ->endDate('2027-03-11T19:30:00Z')
                     ->description('Evening'),
             ])
+        );
+    }
+
+    #[TestDox('educationEvent::eventSchedule([]) when not scheduled')]
+    public function testMapOccasionsWhenNotScheduled(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapEventSchedule(),
+            '{
+                "acf":{
+                    "offeringType":{"slug":"on-demand"},
+                    "occasions":[
+                        {"date":"2027-03-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
+                        {},
+                        {"date":"2027-02-10","startTime":"08:15","endTime":"11:45","description":"Morning"}
+                    ]}}',
+            Schema::educationEvent()->eventSchedule([])
         );
     }
 }

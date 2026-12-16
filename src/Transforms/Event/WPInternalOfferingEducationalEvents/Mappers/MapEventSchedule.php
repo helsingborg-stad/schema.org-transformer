@@ -15,6 +15,9 @@ class MapEventSchedule extends AbstractWPInternalOfferingEducationalEventMapper
 {
     public static function discover(array $data, callable $cb): array
     {
+        if (self::assumeString($data['acf']['offeringType']['slug'] ?? null) !== 'sheduled') {
+            return [];
+        }
         return array_values(
             array_filter(
                 array_map(
