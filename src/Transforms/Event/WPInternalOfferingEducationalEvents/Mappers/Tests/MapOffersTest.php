@@ -18,7 +18,15 @@ final class MapOffersTest extends TestCase
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapOffers(),
-            '{"acf":{"registrationUrl":"https://register.example/","pricesList":[{"priceLabel":"Student","price":20}],"priceInfo":"Per participant"}}',
+            '{
+                "acf":{
+                    "registrationUrl":"https://register.example/",
+                    "pricesList":[{
+                        "priceLabel":"Student",
+                        "price":20,
+                        "unit":"per_occassion"
+                    }],
+                    "priceInfo":"Per participant"}}',
             Schema::educationEvent()->offers([
                 Schema::offer()
                     ->name('Student')
@@ -29,6 +37,7 @@ final class MapOffersTest extends TestCase
                             ->name('Student')
                             ->price(20)
                             ->priceCurrency('SEK')
+                            ->description('per tillfälle')
                     )
             ])
         );

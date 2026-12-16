@@ -10,19 +10,23 @@ use Municipio\Schema\Schema;
 class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
 {
     public const DEFAULT_REGISTRATION_DEADLINE_INFO = 'Sista anmälningsdag';
+
+    public const PRICE_UNIT_LABELS = [
+        'per_occassion' => 'per tillfälle'
+    ];
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         return $educationEvent->offers(
             array_values(
                 array_merge(
-                    $this->mapPriceListOffers($data),
-                    $this->mapRegistrationDeadlineOffers($data)
+                    self::mapPriceListOffers($data),
+                    self::mapRegistrationDeadlineOffers($data)
                 )
             )
         );
     }
 
-    private function mapRegistrationDeadlineOffers(array $data): array
+    private static function mapRegistrationDeadlineOffers(array $data): array
     {
         return array_values(
             array_filter(
@@ -42,7 +46,7 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
         );
     }
 
-    private function mapPriceListOffers(array $data): array
+    private static function mapPriceListOffers(array $data): array
     {
         return array_values(
             array_filter(
@@ -54,6 +58,7 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
                                     ->name(self::assumeString($price['priceLabel'] ?? null))
                                     ->price($price['price'])
                                     ->priceCurrency('SEK')
+                                    ->description(self::tryMapPriceUnit($price['unit'] ?? null))
                             )
                             ->name(self::assumeString($price['priceLabel'] ?? null))
                             ->description(self::assumeString($data['acf']['priceInfo'] ?? null))
@@ -63,5 +68,10 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
                 )
             )
         );
+    }
+
+    private static function tryMapPriceUnit(?string $unit): ?string
+    {
+        return self::PRICE_UNIT_LABELS[$unit] ?? null;
     }
 }
