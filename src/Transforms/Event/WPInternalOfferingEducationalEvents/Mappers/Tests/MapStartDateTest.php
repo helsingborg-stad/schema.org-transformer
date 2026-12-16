@@ -23,7 +23,35 @@ final class MapStartDateTest extends TestCase
         );
     }
 
-    #[TestDox('educationEvent::startDate(<start date of the first schedule>) when schedule is provided')]
+    #[TestDox('educationEvent::startDate(<availableFrom>) when availableFrom is provided')]
+    public function testWithAvailableFrom(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapStartDate(),
+            '{"availableFrom":"20270305"}',
+            Schema::educationEvent()->startDate('2027-03-04T23:00:00Z')
+        );
+    }
+
+    #[TestDox('educationEvent::startDate(<availableFrom>) even when schedule exists')]
+    public function testAvailableFromIsPreferredOverSchedule(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapStartDate(),
+            '{
+                "availableFrom":"20270305",
+                "acf":{
+                    "occasions":[
+                        {"date":"2027-01-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
+                        {"date":"2027-02-10","startTime":"08:15","endTime":"11:45","description":"Morning"}
+                    ]
+                }
+            }',
+            Schema::educationEvent()->startDate('2027-03-04T23:00:00Z')
+        );
+    }
+
+    #[TestDox('educationEvent::startDate(<start date of the first schedule>) when availableFrom is not provided')]
     public function testWithSchedule(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
@@ -33,11 +61,6 @@ final class MapStartDateTest extends TestCase
                     "occasions":[
                         {"date":"2027-03-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
                         {"date":"2027-02-10","startTime":"08:15","endTime":"11:45","description":"Morning"}
-                    ],
-                    "registrationDeadlines":[
-                        {"date":"2027-03-11","deadlineLabel":"Deadline 2"},
-                        {"date":"2027-02-11","deadlineLabel":"Deadline 1"},
-                        {"date":"2028-03-15","deadlineLabel":"Deadline 3"}
                     ]
                 }
             }',
