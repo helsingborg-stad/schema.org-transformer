@@ -29,7 +29,7 @@ final class MapOffersTest extends TestCase
                     "priceInfo":"Per participant"}}',
             Schema::educationEvent()->offers([
                 Schema::offer()
-                    ->name('Per participant')
+                    ->description('Per participant')
                     ->priceSpecification([
                         Schema::priceSpecification()
                             ->name('Student')
@@ -57,7 +57,7 @@ final class MapOffersTest extends TestCase
                     "priceInfo":"Per participant"}}',
             Schema::educationEvent()->offers([
                 Schema::offer()
-                    ->name('Per participant')
+                    ->description('Per participant')
                     ->priceSpecification([])
             ])
         );

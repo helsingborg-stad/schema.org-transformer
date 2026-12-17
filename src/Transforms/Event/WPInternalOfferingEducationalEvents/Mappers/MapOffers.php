@@ -31,7 +31,7 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
     {
         $priceInfo = self::assumeString($data['acf']['priceInfo'] ?? null);
         return $priceInfo ? Schema::offer()
-            ->name($priceInfo)
+            ->description($priceInfo)
             ->priceSpecification(self::mapPriceSpecifications($data))
         : null;
     }
