@@ -13,7 +13,7 @@ use SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappe
 #[CoversClass(MapImage::class)]
 final class MapImageTest extends TestCase
 {
-    #[TestDox('educationEvent::image([]) is taken from _embedded.acf:attachment')]
+    #[TestDox('educationEvent::image([]) is taken from acf.images')]
     public function testItWorks(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
