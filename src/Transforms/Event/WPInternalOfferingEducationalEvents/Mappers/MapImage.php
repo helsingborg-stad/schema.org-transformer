@@ -17,7 +17,7 @@ class MapImage extends AbstractWPInternalOfferingEducationalEventMapper
                 array_filter(
                     array_map(
                         fn($item) => self::tryMapImage($item),
-                        self::assumeArray($data['_embedded']['acf:attachment'] ?? [])
+                        self::assumeArray($data['acf']['images'] ?? [])
                     )
                 )
             )
@@ -29,15 +29,14 @@ class MapImage extends AbstractWPInternalOfferingEducationalEventMapper
         if (empty($item) || !is_array($item)) {
             return null;
         }
-        if (self::assumeString($item['media_type'] ?? null) !== 'image') {
+        $url = self::assumeString($item['url'] ?? null);
+        if (empty($url)) {
             return null;
         }
-        if (empty($item['source_url'] ?? null)) {
-            return null;
-        }
+        $alt = self::assumeString($item['alt'] ?? null);
         return Schema::imageObject()
-            ->url(self::assumeString($item['source_url'] ?? null))
-            ->caption($item['alt_text'] ?? null)
-            ->description($item['alt_text'] ?? null);
+            ->url($url)
+            ->caption($alt)
+            ->description($alt);
     }
 }

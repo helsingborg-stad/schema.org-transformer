@@ -19,19 +19,13 @@ final class MapImageTest extends TestCase
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapImage(),
             '{
-                "_embedded": {
-                    "acf:attachment": [{
-                        "media_type": "image",
-                        "source_url": "https://example.com/image.jpg",
-                        "alt_text": "An example image"
+                "acf": {
+                    "images": [{
+                        "url": "https://example.com/image.jpg",
+                        "alt": "An example image"
                     }, {
-                        "media_type": "document",
-                        "source_url": "https://example.com/document.pdf",
-                        "alt_text": "An example document"
-                    }, {
-                        "media_type": "image",
-                        "source_url": "https://example.com/another-image.jpg",
-                        "alt_text": "Another example image"
+                        "url": "https://example.com/another-image.jpg",
+                        "alt": "Another example image"
                     }]
                 }
             }',
