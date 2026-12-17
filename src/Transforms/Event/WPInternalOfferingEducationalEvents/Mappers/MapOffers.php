@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace SchemaTransformer\Transforms\Event\WPInternalOfferingEducationalEvents\Mappers;
 
 use Municipio\Schema\EducationEvent;
+use Municipio\Schema\Offer;
 use Municipio\Schema\Schema;
 
 class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
@@ -18,11 +19,36 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
 
     public static function mapOffers(array $data): array // Offer[]
     {
+        return array_values(
+            array_filter([
+                self::tryCreatePriceOffer($data),
+                self::tryCreateBookingOffer($data)
+            ])
+        );
+    }
+
+    public static function tryCreatePriceOffer(array $data): ?Offer
+    {
         $priceInfo = self::assumeString($data['acf']['priceInfo'] ?? null);
-        return $priceInfo ? [Schema::offer()
+        return $priceInfo ? Schema::offer()
             ->name($priceInfo)
             ->priceSpecification(self::mapPriceSpecifications($data))
-        ] : [];
+        : null;
+    }
+
+    public static function tryCreateBookingOffer(array $data): ?Offer
+    {
+        if (self::isOnDemand($data)) {
+            $from  = self::tryMapDate($data['acf']['bookableFrom']);
+            $until = self::tryMapDate($data['acf']['bookableUntil']);
+            if ($from || $until) {
+                return Schema::offer()
+                    ->name('Bokning')
+                    ->availabilityStarts($from)
+                    ->availabilityEnds($until);
+            }
+        }
+        return null;
     }
 
     public static function mapPriceSpecifications(array $data): array

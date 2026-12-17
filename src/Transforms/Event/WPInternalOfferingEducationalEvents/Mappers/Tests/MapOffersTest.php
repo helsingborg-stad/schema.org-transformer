@@ -63,6 +63,26 @@ final class MapOffersTest extends TestCase
         );
     }
 
+    public function testBookingOffer(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapOffers(),
+            '{
+                "acf":{
+                    "offeringType":{"slug":"on-demand"},
+                    "bookableFrom":"20240101",
+                    "bookableUntil":"20240131"
+                }
+            }',
+            Schema::educationEvent()->offers([
+                Schema::offer()
+                    ->name('Bokning')
+                    ->availabilityStarts('2023-12-31T23:00:00Z')
+                    ->availabilityEnds('2024-01-30T23:00:00Z')
+            ])
+        );
+    }
+
     #[TestDox('educationEvent::offers([]) creates empty registration offers when no price is supplied')]
     public function testRegistrationOfferWithoutPrice(): void
     {
