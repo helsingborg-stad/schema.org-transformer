@@ -103,6 +103,6 @@ abstract class AbstractWPInternalOfferingEducationalEventMapper implements WPInt
 
     protected static function isScheduled(array $data): bool
     {
-        return self::assumeString($data['acf']['offeringType']['slug'] ?? null) === 'sheduled';
+        return self::assumeString($data['acf']['offeringType']['slug'] ?? null) === 'scheduled';
     }
 }
