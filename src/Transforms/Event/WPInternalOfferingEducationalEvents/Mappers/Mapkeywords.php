@@ -12,7 +12,7 @@ class MapKeywords extends AbstractWPInternalOfferingEducationalEventMapper
 {
     private static array $ignoredTaxonomies = [
         'organization' => true,
-        // 'accessibility' => true
+        'school-form'  => true,
     ];
 
     public function map(EducationEvent $educationEvent, array $data): EducationEvent

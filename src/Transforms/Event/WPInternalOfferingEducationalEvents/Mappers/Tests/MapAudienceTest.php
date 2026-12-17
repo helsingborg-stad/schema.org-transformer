@@ -18,9 +18,16 @@ final class MapAudienceTest extends TestCase
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapAudience(),
-            '{"acf":{"audienceNote":"Teachers and school leaders"}}',
+            '{
+                "acf":{
+                    "targetGroups":[{"name":"Teachers and school leaders"}],
+                    "targetGroupComment":"School staff"
+                }
+            }',
             Schema::educationEvent()->audience([
-                Schema::educationalAudience()->audienceType('Teachers and school leaders')
+                Schema::educationalAudience()
+                    ->audienceType('Teachers and school leaders')
+                    ->description('School staff')
             ])
         );
     }
