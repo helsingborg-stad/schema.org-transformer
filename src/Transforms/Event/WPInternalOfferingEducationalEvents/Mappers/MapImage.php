@@ -32,11 +32,11 @@ class MapImage extends AbstractWPInternalOfferingEducationalEventMapper
         if (self::assumeString($item['media_type'] ?? null) !== 'image') {
             return null;
         }
-        if (empty($item['link'] ?? null)) {
+        if (empty($item['source_url'] ?? null)) {
             return null;
         }
         return Schema::imageObject()
-            ->url(self::assumeString($item['link'] ?? null))
+            ->url(self::assumeString($item['source_url'] ?? null))
             ->caption($item['alt_text'] ?? null)
             ->description($item['alt_text'] ?? null);
     }

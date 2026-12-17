@@ -22,15 +22,15 @@ final class MapImageTest extends TestCase
                 "_embedded": {
                     "acf:attachment": [{
                         "media_type": "image",
-                        "link": "https://example.com/image.jpg",
+                        "source_url": "https://example.com/image.jpg",
                         "alt_text": "An example image"
                     }, {
                         "media_type": "document",
-                        "link": "https://example.com/document.pdf",
+                        "source_url": "https://example.com/document.pdf",
                         "alt_text": "An example document"
                     }, {
                         "media_type": "image",
-                        "link": "https://example.com/another-image.jpg",
+                        "source_url": "https://example.com/another-image.jpg",
                         "alt_text": "Another example image"
                     }]
                 }
