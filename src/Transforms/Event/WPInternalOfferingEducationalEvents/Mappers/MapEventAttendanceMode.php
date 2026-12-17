@@ -11,7 +11,7 @@ class MapEventAttendanceMode extends AbstractWPInternalOfferingEducationalEventM
 {
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
-        return $educationEvent->eventAttendanceMode(match ($data['acf']['attendancemode'] ?? null) {
+        return $educationEvent->eventAttendanceMode(match ($data['acf']['attendanceMode'] ?? null) {
             'online' => Schema::eventAttendanceModeEnumeration()::OnlineEventAttendanceMode,
             'offline' => Schema::eventAttendanceModeEnumeration()::OfflineEventAttendanceMode,
             'mixed' => Schema::eventAttendanceModeEnumeration()::MixedEventAttendanceMode,

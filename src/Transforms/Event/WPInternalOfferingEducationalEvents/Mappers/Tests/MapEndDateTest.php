@@ -64,7 +64,7 @@ final class MapEndDateTest extends TestCase
             new MapEndDate(),
             '{
                 "acf":{
-                    "offeringType":{"slug":"sheduled"},
+                    "offeringType":{"slug":"scheduled"},
                     "runsUntil": 20300101,
                     "occasions":[
                         {"date":"2027-03-11","startTime":"20:15","endTime":"20:30","description":"Evening"},

@@ -64,7 +64,7 @@ final class MapStartDateTest extends TestCase
             new MapStartDate(),
             '{
                 "acf":{
-                    "offeringType":{"slug":"sheduled"},
+                    "offeringType":{"slug":"scheduled"},
                     "runsFrom":"20210101",
                     "bookableFrom":"20210101",
                     "occasions":[

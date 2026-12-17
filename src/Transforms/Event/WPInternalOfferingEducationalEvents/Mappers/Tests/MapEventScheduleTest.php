@@ -30,7 +30,7 @@ final class MapEventScheduleTest extends TestCase
             new MapEventSchedule(),
             '{
                 "acf":{
-                    "offeringType":{"slug":"sheduled"},
+                    "offeringType":{"slug":"scheduled"},
                     "occasions":[
                         {"date":"2027-03-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
                         {},

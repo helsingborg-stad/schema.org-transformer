@@ -18,7 +18,7 @@ final class MapEventAttendanceModeTest extends TestCase
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapEventAttendanceMode(),
-            '{"acf":{"attendancemode":"online"}}',
+            '{"acf":{"attendanceMode":"online"}}',
             Schema::educationEvent()->eventAttendanceMode(
                 Schema::eventAttendanceModeEnumeration()::OnlineEventAttendanceMode
             )
