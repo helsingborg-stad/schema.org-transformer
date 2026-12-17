@@ -18,7 +18,7 @@ class MapImage extends AbstractTixDataMapper
         return $event->image(
             array_map(
                 fn ($path) => Schema::imageObject()
-                        ->url($path)
+                        ->url($this->appendCacheKeyToPath($path, $data['ImageCacheKey'] ?? null))
                         ->name($data['SubTitle'] ?? null)
                         ->caption($data['SubTitle'] ?? null)
                         ->description($data['SubTitle'] ?? null),
@@ -27,5 +27,14 @@ class MapImage extends AbstractTixDataMapper
                 )
             )
         );
+    }
+
+    private function appendCacheKeyToPath(string $path, ?int $cacheKey): string
+    {
+        if ($cacheKey === null) {
+            return $path;
+        }
+        $separator = str_contains($path, '?') ? '&' : '?';
+        return $path . $separator . 'cacheKey=' . $cacheKey;
     }
 }

@@ -68,4 +68,26 @@ final class MapImageTest extends TestCase
                 'No image should be set if no FeaturedImagePath exists'
             );
     }
+
+    #[TestDox('image cache key is added as a get parameter to the image URL to avoid caching issues')]
+    public function testImageCacheKeyIsAdded()
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapImage(),
+            '{
+                "EventGroupId": 123,
+                "SubTitle": "Event title that goes into images",
+                "HasFeaturedImage": true,
+                "FeaturedImagePath": "https://example.com/image1.jpg",
+                "ImageCacheKey": 1797427899
+            }',
+            Schema::event()->image([
+                Schema::imageObject()
+                    ->url('https://example.com/image1.jpg?cacheKey=1797427899')
+                    ->name('Event title that goes into images')
+                    ->description('Event title that goes into images')
+                    ->caption('Event title that goes into images')
+            ])
+        );
+    }
 }
