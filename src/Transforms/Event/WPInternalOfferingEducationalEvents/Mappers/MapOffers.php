@@ -60,11 +60,11 @@ class MapOffers extends AbstractWPInternalOfferingEducationalEventMapper
             array_filter(
                 array_map(
                     fn($price) => is_array($price) && is_numeric($price['price'] ?? null)
-                        ? Schema::priceSpecification()
+                        ? Schema::unitPriceSpecification()
                             ->name(self::assumeString($price['priceLabel'] ?? null))
                             ->price($price['price'])
                             ->priceCurrency('SEK')
-                            ->description(self::assumeString($price['unitLabel'] ?? null))
+                            ->unitText(self::assumeString($price['unitLabel'] ?? null))
                         : null,
                     self::assumeArray($data['acf']['prices'] ?? [])
                 )

@@ -31,11 +31,11 @@ final class MapOffersTest extends TestCase
                 Schema::offer()
                     ->description('Per participant')
                     ->priceSpecification([
-                        Schema::priceSpecification()
+                        Schema::unitPriceSpecification()
                             ->name('Student')
                             ->price(20)
                             ->priceCurrency('SEK')
-                            ->description('per tillfälle')
+                            ->unitText('per tillfälle')
                     ])
             ])
         );
