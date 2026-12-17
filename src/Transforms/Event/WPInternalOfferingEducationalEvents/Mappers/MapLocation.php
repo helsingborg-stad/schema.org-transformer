@@ -19,7 +19,9 @@ class MapLocation extends AbstractWPInternalOfferingEducationalEventMapper
                 ? [
                     Schema::place()
                         ->name($name)
-                        ->address($address),
+                        ->address($address)
+                        ->latitude($data['acf']['locationAddress']['lat'] ?? null)
+                        ->longitude($data['acf']['locationAddress']['lng'] ?? null),
                 ]
                 : []
         );

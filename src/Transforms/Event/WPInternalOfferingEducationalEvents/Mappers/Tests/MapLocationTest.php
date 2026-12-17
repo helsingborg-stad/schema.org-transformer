@@ -18,9 +18,22 @@ final class MapLocationTest extends TestCase
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapLocation(),
-            '{"acf":{"locationName":"City Hall","locationAddress":{"address":"Main Street 1"}}}',
+            '{
+                "acf":{
+                    "locationName":"City Hall",
+                    "locationAddress":{
+                        "address":"Main Street 1",
+                        "lat":56.04,
+                        "lng":12.69
+                    }
+                }
+            }',
             Schema::educationEvent()->location([
-                Schema::place()->name('City Hall')->address('Main Street 1')
+                Schema::place()
+                    ->name('City Hall')
+                    ->address('Main Street 1')
+                    ->latitude(56.04)
+                    ->longitude(12.69)
             ])
         );
     }
