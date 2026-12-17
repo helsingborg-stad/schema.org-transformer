@@ -23,6 +23,20 @@ final class MapDescriptionTest extends TestCase
         );
     }
 
+    #[TestDox('educationEvent::description is taken from acf.video')]
+    public function testMapsVideoDescription(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapDescription(),
+            '{
+                "content":{"rendered":"Watch this video"},
+                "acf":{
+                    "video":"http://example.com/video"
+                }
+            }',
+            Schema::educationEvent()->description(['Watch this video','http://example.com/video'])
+        );
+    }
     #[TestDox('uses an empty description when rendered content is absent')]
     public function testMissingDescription(): void
     {
