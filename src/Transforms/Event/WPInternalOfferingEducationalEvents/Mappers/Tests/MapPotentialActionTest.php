@@ -52,13 +52,15 @@ final class MapPotentialActionTest extends TestCase
                 "acf":{
                     "registrationMethod": "link",
                     "registrationUrl": "https://register.example/",
-                    "registrationInfo": "Register with your principal."
+                    "registrationInfo": "Register with your principal.",
+                    "registrationDeadline": "2024-12-31"
                 }}',
             Schema::educationEvent()->potentialAction([
                 Schema::action()
                     ->type('RegisterAction')
                     ->url('https://register.example/')
                     ->description('Register with your principal.')
+                    ->endTime('2024-12-30T23:00:00Z')
             ])
         );
     }

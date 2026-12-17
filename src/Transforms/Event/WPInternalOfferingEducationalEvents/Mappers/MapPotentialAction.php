@@ -27,7 +27,7 @@ class MapPotentialAction extends AbstractWPInternalOfferingEducationalEventMappe
                             default => null,
                         },
                         self::assumeString($data['acf']['registrationInfo'] ?? null)
-                    )
+                    )?->endTime(self::tryMapDate($data['acf']['registrationDeadline'] ?? null))
                     ]
                 )
             )
