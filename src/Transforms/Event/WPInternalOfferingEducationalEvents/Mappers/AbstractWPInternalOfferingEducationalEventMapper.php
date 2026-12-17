@@ -65,13 +65,17 @@ abstract class AbstractWPInternalOfferingEducationalEventMapper implements WPInt
 
     public static function tryMapDateTime(?string $date, ?string $time): ?string
     {
-        return !(empty($date) || empty($time))
-            ? self::tryFormatDate(
-                self::tryParseDate($date . ' ' . $time, 'Y-m-d H:i')
-                ?? self::tryParseDate($date . ' ' . $time, 'Ymd H:i')
-                ?? null
-            )
-            : null;
+        if (empty($date)) {
+            return null;
+        }
+        if (empty($time)) {
+            return self::tryMapDateTime($date, '00:00');
+        }
+        return self::tryFormatDate(
+            self::tryParseDate($date . ' ' . $time, 'Y-m-d H:i')
+            ?? self::tryParseDate($date . ' ' . $time, 'Ymd H:i')
+            ?? null
+        );
     }
 
     public static function tryFormatDate(?DateTime $date): string|null

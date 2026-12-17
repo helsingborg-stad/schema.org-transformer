@@ -30,21 +30,32 @@ final class MapEventScheduleTest extends TestCase
             new MapEventSchedule(),
             '{
                 "acf":{
-                    "offeringType":{"slug":"scheduled"},
-                    "occasions":[
-                        {"date":"2027-03-11","startTime":"20:15","endTime":"20:30","description":"Evening"},
-                        {},
-                        {"date":"2027-02-10","startTime":"08:15","endTime":"11:45","description":"Morning"}
-                    ]}}',
+                    "offeringType": {
+                        "slug": "scheduled"
+                    },
+                    "occasions": [{
+                        "date": "2026-12-31",
+                        "startTime": "10:00",
+                        "endTime": "11:00",
+                        "description": "Pass 1"
+                    },
+                    {
+                        "date": "2027-01-12",
+                        "startTime": "09:00",
+                        "endTime": "09:00",
+                        "description": "Pass 2"
+                    }]
+                }
+            }',
             Schema::educationEvent()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2027-02-10T07:15:00Z')
-                    ->endDate('2027-02-10T10:45:00Z')
-                    ->description('Morning'),
+                    ->startDate('2026-12-31T09:00:00Z')
+                    ->endDate('2026-12-31T10:00:00Z')
+                    ->description('Pass 1'),
                 Schema::schedule()
-                    ->startDate('2027-03-11T19:15:00Z')
-                    ->endDate('2027-03-11T19:30:00Z')
-                    ->description('Evening'),
+                    ->startDate('2027-01-12T08:00:00Z')
+                    ->endDate('2027-01-12T08:00:00Z')
+                    ->description('Pass 2'),
             ])
         );
     }

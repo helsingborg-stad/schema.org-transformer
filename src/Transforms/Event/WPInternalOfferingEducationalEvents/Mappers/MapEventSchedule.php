@@ -20,11 +20,11 @@ class MapEventSchedule extends AbstractWPInternalOfferingEducationalEventMapper
                 array_filter(
                     array_map(
                         fn($occasionData) => $cb(
-                            self::tryMapDateTime($occasionData['date'] ?? null, $occasionData['startTime'] ?? '00:00:00'),
-                            self::tryMapDateTime($occasionData['date'] ?? null, $occasionData['endTime'] ?? '00:00:00'),
-                            $occasionData['description'] ?? ''
+                            self::tryMapDateTime(self::assumeString($occasionData['date'] ?? null), self::assumeString($occasionData['startTime'] ?? null)),
+                            self::tryMapDateTime(self::assumeString($occasionData['date'] ?? null), self::assumeString($occasionData['endTime'] ?? null)),
+                            self::assumeString($occasionData['description'] ?? '')
                         ),
-                        $data['acf']['occasions'] ?? []
+                        self::assumeArray($data['acf']['occasions'] ?? [])
                     )
                 )
             ) : [];
@@ -34,10 +34,14 @@ class MapEventSchedule extends AbstractWPInternalOfferingEducationalEventMapper
     {
         return $educationEvent->eventSchedule(
             self::fixupSchedules(
-                self::discover($data, fn($startDate, $endDate, $description) => Schema::schedule()
-                    ->startDate($startDate)
-                    ->endDate($endDate)
-                    ->description($description))
+                self::discover(
+                    $data,
+                    fn($startDate, $endDate, $description) =>
+                        Schema::schedule()
+                            ->startDate($startDate)
+                            ->endDate($endDate)
+                            ->description($description)
+                )
             )
         );
     }
