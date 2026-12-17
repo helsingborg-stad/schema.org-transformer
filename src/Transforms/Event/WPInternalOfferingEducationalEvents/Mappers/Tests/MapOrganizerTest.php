@@ -18,11 +18,16 @@ final class MapOrganizerTest extends TestCase
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapOrganizer(),
-            '{"_embedded":{"acf:term":[{"taxonomy":"category","name":"Ignored"},{"taxonomy":"organization","name":"Education Department","link":"https://example.com/education"}]}}',
+            '{
+                "acf":{
+                    "organizers":[
+                        {"name":"Education Department"}
+                    ]
+                }
+            }',
             Schema::educationEvent()->organizer([
                 Schema::organization()
                     ->name('Education Department')
-                    ->url('https://example.com/education')
             ])
         );
     }

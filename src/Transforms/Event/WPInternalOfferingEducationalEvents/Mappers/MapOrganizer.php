@@ -13,30 +13,12 @@ class MapOrganizer extends AbstractWPInternalOfferingEducationalEventMapper
     {
         return $educationEvent->organizer(
             array_values(
-                array_filter([
-                    $this->tryCreateOrganization(
-                        array_find(
-                            $data['_embedded']['acf:term'] ?? [],
-                            static fn ($term) => ($term['taxonomy'] ?? null) === 'organization'
-                        )
-                    )
-                ])
+                array_map(
+                    fn ($org) => Schema::organization()
+                        ->name(self::assumeString($org['name'] ?? null)),
+                    self::assumeArray($data['acf']['organizers'] ?? [])
+                )
             )
         );
-    }
-
-    private function tryCreateOrganization(?array $organizationTaxonomy)
-    {
-        if (!$organizationTaxonomy) {
-            return null;
-        }
-        $name = self::assumeString($organizationTaxonomy['name'] ?? null);
-        if (!$name) {
-            return null;
-        }
-
-        return Schema::organization()
-            ->name($name)
-            ->url(self::assumeString($organizationTaxonomy['link'] ?? null));
     }
 }

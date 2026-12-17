@@ -17,9 +17,8 @@ class MapIdentifier extends AbstractWPInternalOfferingEducationalEventMapper
     public function map(EducationEvent $educationEvent, array $data): EducationEvent
     {
         $id = $data['id'] ?? null;
-
         return $educationEvent->identifier(
-            empty($id) ? null : $this->formatId((string) $id)
+            empty($id) ? null : $this->formatId($id)
         );
     }
 }
