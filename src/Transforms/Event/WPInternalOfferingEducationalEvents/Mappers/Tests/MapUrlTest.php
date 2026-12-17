@@ -18,7 +18,10 @@ final class MapUrlTest extends TestCase
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapUrl(),
-            '{"link":"https://internal.example/offering/","acf":{"url":"https://training.example/course"}}',
+            '{
+                "link":"https://internal.example/offering/",
+                "acf":{"externalUrl":"https://training.example/course"}
+            }',
             Schema::educationEvent()->url('https://training.example/course')
         );
     }
@@ -28,7 +31,7 @@ final class MapUrlTest extends TestCase
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapUrl(),
-            '{"link":"https://internal.example/offering/","acf":{"url":""}}',
+            '{"link":"https://internal.example/offering/","acf":{"externalUrl":""}}',
             Schema::educationEvent()->url('https://internal.example/offering/')
         );
     }
