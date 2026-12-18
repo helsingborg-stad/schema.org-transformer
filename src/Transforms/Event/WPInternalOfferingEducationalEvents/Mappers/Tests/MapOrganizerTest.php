@@ -51,4 +51,35 @@ final class MapOrganizerTest extends TestCase
             Schema::educationEvent()->organizer([])
         );
     }
+
+    #[TestDox('adds organizer details when available')]
+    public function testAddsOrganizerDetails(): void
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapOrganizer(),
+            '{
+                "acf":{
+                    "organizers":[
+                        {
+                            "name": "Education Department",
+                            "address": "Address",
+                            "url": "https://test.se",
+                            "email": "test@test.se",
+                            "telephone": "0707070770",
+                            "contact": "Contact"
+                        }
+                    ]
+                }
+            }',
+            Schema::educationEvent()->organizer([
+                Schema::organization()
+                    ->name('Education Department')
+                    ->address('Address')
+                    ->url('https://test.se')
+                    ->email('test@test.se')
+                    ->telephone('0707070770')
+                    ->contactPoint([Schema::contactPoint()->name('Contact')])
+            ])
+        );
+    }
 }
