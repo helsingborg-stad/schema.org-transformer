@@ -5,7 +5,7 @@ namespace SchemaTransformer\Storage\TypesenseStorage;
 enum TypesenseCollection: string
 {
     case Event             = 'Event';
-    case EventTest         = 'Event.Test';
+    case EducationalEvent  = 'EducationalEvent';
     case ExhibitionEvent   = 'ExhibitionEvent';
     case JobPostingPublic  = 'JobPosting.public';
     case JobPostingPrivate = 'JobPosting.private';
