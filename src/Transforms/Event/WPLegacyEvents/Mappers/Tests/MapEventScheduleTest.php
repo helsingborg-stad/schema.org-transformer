@@ -80,17 +80,17 @@ final class MapEventScheduleTest extends TestCase
             Schema::event()
                 ->eventSchedule([
                     Schema::schedule()
-                        ->startDate('2030-02-11 15:15')
-                        ->endDate('2030-02-11 16:30')
+                        ->startDate('2030-02-11T14:15:00Z')
+                        ->endDate('2030-02-11T15:30:00Z')
                         ->url(null),
                     Schema::schedule()
-                        ->startDate('2040-02-18 15:15')
-                        ->endDate('2040-02-18 16:30')
+                        ->startDate('2040-02-18T14:15:00Z')
+                        ->endDate('2040-02-18T15:30:00Z')
                         ->description('A custom description')
                         ->url(null),
                     Schema::schedule()
-                        ->startDate('2030-03-04 15:15')
-                        ->endDate('2030-03-04 16:30')
+                        ->startDate('2030-03-04T14:15:00Z')
+                        ->endDate('2030-03-04T15:30:00Z')
                         ->url(null),
                 ])
         );
@@ -114,8 +114,8 @@ final class MapEventScheduleTest extends TestCase
             Schema::event()
                 ->eventSchedule([
                     Schema::schedule()
-                        ->startDate('2026-10-17 10:55')
-                        ->endDate('2026-10-17 23:55')
+                        ->startDate('2026-10-17T08:55:00Z')
+                        ->endDate('2026-10-17T21:55:00Z')
                         ->url(null),
                 ])
         );

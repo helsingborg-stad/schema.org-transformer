@@ -43,7 +43,7 @@ final class MapStartDateTest extends TestCase
                     ]
                 }
             }',
-            Schema::event()->startDate('2023-01-01T12:34:56+00:00')
+            Schema::event()->startDate('2023-01-01T11:34:56Z')
         );
     }
 
@@ -71,7 +71,7 @@ final class MapStartDateTest extends TestCase
                     ]
                 }
             }',
-            Schema::event()->startDate('2023-01-01T00:00:00+00:00')
+            Schema::event()->startDate('2022-12-31T23:00:00Z')
         );
     }
 

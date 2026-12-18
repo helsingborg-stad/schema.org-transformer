@@ -83,8 +83,8 @@ final class VisitAngelholmEventTransformTest extends TestCase
 
         $this->assertSame('AHLM-1234', $event['@id']);
         $this->assertSame('Julkonsert i kyrkan', $event['name']);
-        $this->assertSame('2026-12-13T18:00:00+01:00', $event['startDate']);
-        $this->assertSame('2026-12-13 18:00:00', $event['eventSchedule'][0]['startDate']);
+        $this->assertSame('2026-12-13T17:00:00Z', $event['startDate']);
+        $this->assertSame('2026-12-13T17:00:00Z', $event['eventSchedule'][0]['startDate']);
         $this->assertSame(150, $event['offers'][0]['priceSpecification']['price']);
         $this->assertSame('Ängelholms församling', $event['organizer'][0]['name']);
         $this->assertSame('https://visit.example/evenemang/julkonsert-i-kyrkan/', $event['url']);

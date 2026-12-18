@@ -20,13 +20,13 @@ final class MapEventScheduleTest extends TestCase
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapEventSchedule(),
             '{
-                "startDate": "2024-09-01T19:00:00",
-                "endDate": "2024-09-01T21:00:00"
+                "startDate": "2024-09-01T19:00:00.000Z",
+                "endDate": "2024-09-01 23:00"
             }',
             Schema::event()->eventSchedule([
                 Schema::schedule()
-                    ->startDate('2024-09-01T21:00:00')
-                    ->endDate('2024-09-01T23:00:00')
+                    ->startDate('2024-09-01T19:00:00Z')
+                    ->endDate('2024-09-01T21:00:00Z')
             ])
         );
     }

@@ -22,7 +22,7 @@ class MapEndDate extends AbstractWPHeadlessEventMapper
             'endTime'
         );
         return $event->endDate(
-            empty($endDates) ? null : max($endDates)
+            empty($endDates) ? null : self::formatDate(max($endDates))
         );
     }
 }

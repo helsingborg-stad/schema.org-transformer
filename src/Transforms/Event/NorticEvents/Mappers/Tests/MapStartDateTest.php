@@ -19,7 +19,7 @@ final class MapStartDateTest extends TestCase
         (new TestHelper())->expectMapperToConvertSourceTo(
             new MapStartDate(),
             '{"shows":[{"startDate":"2026-11-28 15:00"},{"startDate":"2026-11-27 19:00"}]}',
-            Schema::event()->startDate('2026-11-27 19:00')
+            Schema::event()->startDate('2026-11-27T18:00:00Z')
         );
     }
 

@@ -8,6 +8,7 @@ use DateTime;
 use DateMalformedStringException;
 use Exception;
 use TypeError;
+use DateTimeZone;
 
 class Occasion
 {
@@ -47,6 +48,7 @@ class Occasion
 
         if ($d && $t) {
             return (new DateTime())
+                ->setTimezone(new DateTimeZone('Europe/Stockholm'))
                 ->setDate((int)$d->format('Y'), (int)$d->format('m'), (int)$d->format('d'))
                 ->setTime((int)$t->format('H'), (int)$t->format('i'), (int)$t->format('s'));
         }

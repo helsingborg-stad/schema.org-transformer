@@ -43,7 +43,7 @@ final class OccasionTest extends TestCase
         return [
             [
                 ['d' => '2025-10-17','t' => '13:37:00'],
-                new DateTime('2025-10-17 13:37:00')
+                new DateTime('2025-10-17T13:37:00.000000+0200')
             ]
         ];
     }

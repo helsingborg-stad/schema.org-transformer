@@ -9,7 +9,6 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\Attributes\TestDox;
 use PHPUnit\Framework\TestCase;
 use SchemaTransformer\Transforms\Event\VisitAngelholmEvents\Mappers\MapEventSchedule;
-use SchemaTransformer\Transforms\Event\VisitAngelholmEvents\VisitAngelholmEventTransform;
 
 #[CoversClass(MapEventSchedule::class)]
 final class MapEventScheduleTest extends TestCase
@@ -25,8 +24,8 @@ final class MapEventScheduleTest extends TestCase
                 {"@type": "Schedule", "startDate": null}
             ]}',
             Schema::event()->eventSchedule([
-                Schema::schedule()->startDate('2026-12-13 18:00:00')->endDate('2026-12-13 19:30:00')->description('Premiär'),
-                Schema::schedule()->startDate('2026-12-20 18:00:00')->endDate(null)->description(null),
+                Schema::schedule()->startDate('2026-12-13T17:00:00Z')->endDate('2026-12-13T18:30:00Z')->description('Premiär'),
+                Schema::schedule()->startDate('2026-12-20T17:00:00Z')->endDate(null)->description(null),
             ])
         );
     }

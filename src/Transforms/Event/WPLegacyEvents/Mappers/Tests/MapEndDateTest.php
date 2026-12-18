@@ -32,7 +32,7 @@ final class MapEndDateTest extends TestCase
                     }
                 ]
             }',
-            Schema::event()->endDate('2040-02-18 16:30')
+            Schema::event()->endDate('2040-02-18T15:30:00Z')
         );
     }
 
@@ -56,7 +56,7 @@ final class MapEndDateTest extends TestCase
                     { "end_date": "2026-10-17 23:55" }
                 ]
             }',
-            Schema::event()->endDate('2026-10-17 23:55')
+            Schema::event()->endDate('2026-10-17T21:55:00Z')
         );
     }
 }

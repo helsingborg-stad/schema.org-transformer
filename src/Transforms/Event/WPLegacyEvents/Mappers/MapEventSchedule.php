@@ -21,8 +21,8 @@ class MapEventSchedule extends AbstractWPLegacyEventMapper
             array_values(
                 array_map(
                     fn($d) => Schema::schedule()
-                        ->startDate($d['start_date'] ?? null)
-                        ->endDate($d['end_date'] ?? null)
+                        ->startDate(self::mapDate($d['start_date'] ?? null))
+                        ->endDate(self::mapDate($d['end_date'] ?? null))
                         ->description(
                             $d['content_mode'] === 'custom' ? ($d['content'] ?? null) : null
                         )
