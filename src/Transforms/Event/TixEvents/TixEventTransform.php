@@ -24,14 +24,49 @@ use SchemaTransformer\Transforms\Event\TixEvents\Mappers\MapEventStatus;
 use SchemaTransformer\Transforms\Event\TixEvents\Mappers\MapKeywords;
 use SchemaTransformer\Transforms\Event\TixEvents\Mappers\MapPhysicalAccessibilityFeatures;
 use SchemaTransformer\Transforms\Event\TixEvents\Mappers\MapXCreatedBy;
+use SchemaTransformer\Transforms\Event\TixEvents\Fixups\MapPurchaseDomainInterface;
 
-class TixEventTransform extends TransformBase implements AbstractDataTransform
+class TixEventTransform extends TransformBase implements AbstractDataTransform, MapPurchaseDomainInterface
 {
-    private array $filters = [];
-    public function __construct(string $idprefix, array $filters = [])
+    public function __construct(string $idprefix, private array $filters = [], private array $purchaseDomains = [])
     {
         parent::__construct($idprefix);
-        $this->filters = $filters;
+    }
+
+    public function withFilters(array $filters): self
+    {
+        return new self($this->idprefix, $filters);
+    }
+
+    public function withPurchaseDomainForOrganization(string $organization, string $domain): self
+    {
+        return new self($this->idprefix, $this->filters, array_merge($this->purchaseDomains, [
+            $organization => $domain
+        ]));
+    }
+
+    public function mapPurchaseUrl(array $data, ?string $url): ?string
+    {
+        if (!$url) {
+            return null;
+        }
+
+        $organization   = $data['Organisation'] ?? null;
+        $purchaseDomain = $organization ? $this->purchaseDomains[$organization] ?? null : null;
+        if ($purchaseDomain) {
+            $path  = parse_url($url, PHP_URL_PATH);
+            $query = parse_url($url, PHP_URL_QUERY);
+            $u     = parse_url($purchaseDomain, PHP_URL_SCHEME) . '://'
+                . parse_url($purchaseDomain, PHP_URL_HOST)
+                . $path
+                . ($query ? ('?' . $query) : '');
+            ;
+            return $u;
+
+
+            return str_replace(parse_url($url, PHP_URL_HOST), $purchaseDomain, $url);
+        }
+        return $url;
     }
 
     #[Override]
@@ -68,7 +103,7 @@ class TixEventTransform extends TransformBase implements AbstractDataTransform
             new MapLocation(),
             new MapImage(),
             new MapEventSchedule($this),
-            new MapOffers(false), // Do not include products in offers
+            new MapOffers(false, $this), // Do not include products in offers
             new MapEventStatus(),
             new MapKeywords(),
             new MapPhysicalAccessibilityFeatures(),

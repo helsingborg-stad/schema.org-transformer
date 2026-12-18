@@ -81,4 +81,28 @@ final class MapOrganizerTest extends TestCase
             Schema::event()->organizer([])
         );
     }
+
+    #[TestDox('name is HTML decoded')]
+    public function testHtmlDecode()
+    {
+        (new TestHelper())->expectMapperToConvertSourceTo(
+            new MapOrganizer(),
+            '{
+                "_embedded": {
+                    "acf:term": [
+                        {
+                            "name": "Test &amp; Organizer",
+                            "taxonomy": "organization",
+                            "acf": {}
+                        }
+                    ]
+                }
+            }',
+            Schema::event()->organizer([
+                Schema::organization()
+                    ->name('Test & Organizer')
+                    ->contactPoint([]),
+            ])
+        );
+    }
 }

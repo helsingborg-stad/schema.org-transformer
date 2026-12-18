@@ -13,7 +13,7 @@ use SchemaTransformer\Transforms\JobPosting\Reachmee\Mappers\MapEmploymentUnit;
 #[CoversClass(MapEmploymentUnit::class)]
 final class MapEmploymentUnitTest extends TestCase
 {
-    #[TestDox('jobPosting::employmentUnit is array mapped from organization and area data')]
+    #[TestDox('jobPosting::employmentUnit is array mapped from organization and doesnt include area data')]
     public function testMapsEmploymentUnitAndAddress(): void
     {
         (new TestHelper())->expectMapperToConvertSourceTo(
@@ -39,11 +39,11 @@ final class MapEmploymentUnitTest extends TestCase
             Schema::jobPosting()->employmentUnit([
                 Schema::organization()
                     ->name('Stadsledningsförvaltningen')
-                    ->address(
+                    ->address(null/*
                         Schema::postalAddress()
                             ->addressRegion('Skane')
                             ->addressLocality('Helsingborg')
-                    )
+                        */)
             ])
         );
     }
